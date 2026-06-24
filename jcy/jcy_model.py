@@ -911,6 +911,7 @@ class FeatureConfig:
                                 "5": "Logo",
                                 "6": "升级公式",
                                 "7": "大号加高",
+                                "8": "情绪价值",
                             }
                         },
                         {
@@ -1017,8 +1018,10 @@ class FeatureConfig:
         }
 
         # ---初始化默认功能状态---
+        # 不同自定义表格的默认值类型不同：道具提醒需要 list，蓝装染色需要 dict
         self.default_feature_states = {
-            **{fid: False for fid in self.all_features_config["checktable"]}
+            Function.ITEM_NOTIFICATION.value: [],
+            Function.MAGIC_ITEM.value: {},
         }
         
 
@@ -1040,7 +1043,7 @@ class FeatureStateManager:
 
             for fid in self.config.all_features_config["checktable"]:
                 if fid not in self.loaded_states:
-                    self.loaded_states[fid] = {}
+                    self.loaded_states[fid] = self.config.default_feature_states.get(fid, {})
 
         except json.JSONDecodeError:
             messagebox.showerror("错误", "配置文件损坏，已重置为默认设置。")

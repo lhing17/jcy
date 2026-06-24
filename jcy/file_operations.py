@@ -1579,6 +1579,15 @@ class FileOperations:
         rune_logo = "5" in item_rune_setting1
         rune_upgrade = "6" in item_rune_setting1
         rune_height = "7" in item_rune_setting1
+        rune_emotion = "8" in item_rune_setting1
+
+        # 情绪价值文字（控制长度，避免渲染溢出）
+        # 注意：D2R 渲染方向与字符串顺序相反，
+        # EMOTION_BOTTOM 写在字符串前部，实际渲染在底部；
+        # EMOTION_TOP 写在字符串后部，实际渲染在顶部。
+        # 情绪文字嵌入 Unicode 框线中间，与原有框线风格保持一致。
+        EMOTION_BOTTOM = "ÿc8┗━━━━SSR ━━━━┛"
+        EMOTION_TOP = "ÿc8┏━━━金色传说━━━┓"
 
         runeword_enus = "7" in item_rune_setting2
         runeword_max = "8" in item_rune_setting2
@@ -1622,10 +1631,20 @@ class FileOperations:
                         item[lng] = item[lng].replace("{{logo}}", data.get(lng).get("logo") if rune_logo else "")
                         item[lng] = item[lng].replace("{{formula}}", data.get(lng).get("formula") if rune_upgrade else "")
                         
-                        item[lng] = item[lng].replace("{{head1}}", "ÿc8┗━━━━━━━━━┛\n\n" if rune_height else "")
-                        item[lng] = item[lng].replace("{{head2}}", "ÿc8┗━━━━━━━━━┛\n" if rune_height else "")
-                        item[lng] = item[lng].replace("{{tail1}}", "\n\nÿc8┏━━━━━━━━━┓" if rune_height else "")
-                        item[lng] = item[lng].replace("{{tail2}}", "\nÿc8┏━━━━━━━━━┓" if rune_height else "")
+                        if rune_emotion:
+                            # 情绪价值模式：用情绪文字替代原有框线，避免额外换行
+                            item[lng] = item[lng].replace("{{head1}}", EMOTION_BOTTOM + "\n\n")
+                            item[lng] = item[lng].replace("{{head2}}", EMOTION_BOTTOM + "\n")
+                            item[lng] = item[lng].replace("{{tail1}}", "\n\n" + EMOTION_TOP)
+                            item[lng] = item[lng].replace("{{tail2}}", "\n" + EMOTION_TOP)
+                        else:
+                            item[lng] = item[lng].replace("{{head1}}", "ÿc8┗━━━━━━━━━┛\n\n" if rune_height else "")
+                            item[lng] = item[lng].replace("{{head2}}", "ÿc8┗━━━━━━━━━┛\n" if rune_height else "")
+                            item[lng] = item[lng].replace("{{tail1}}", "\n\nÿc8┏━━━━━━━━━┓" if rune_height else "")
+                            item[lng] = item[lng].replace("{{tail2}}", "\nÿc8┏━━━━━━━━━┓" if rune_height else "")
+
+                        item[lng] = item[lng].replace("{{emotion_bottom}}", "")
+                        item[lng] = item[lng].replace("{{emotion_top}}", "")
 
 
                 elif re.match(_runeword, Key):
