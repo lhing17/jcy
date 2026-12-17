@@ -4117,6 +4117,17 @@ ASSETS = [
             "data/hd/shaders/vs_terrain.bin"
         ]
     },
+    {
+        "id": 99914,
+        "name": "D2RNavEdge 动态寻路",
+        "type": Assets.ARCANE.value,
+        "author": "未知",
+        "description": "随 MOD 提供的动态寻路素材。与 913 互斥，保留 JCY 小站及邻区指引设置。",
+        "file": "99914.zip",
+        "bundled": "config/assets/99914.zip",
+        "size": 3899594,
+        "md5": "BEA30EFC9D3EDBFD702F23D619BE24AB",
+    },
     # 亚马逊(1000, 1100)
     {
         "id": 1001,

@@ -8,6 +8,8 @@ import shutil
 import re
 import time
 from typing import Optional
+from pathlib import Path
+import jcy_nav_edge as nav_edge
 from jcy_assets import *
 from jcy_constants import *
 from jcy_paths import *
@@ -58,30 +60,78 @@ class FileOperations:
             json.dump(jcy_config.ASSET_CONFIG, f, ensure_ascii=False, indent=2)
 
     
+    def asset_archive_path(self, asset):
+        if asset.get("bundled"):
+            return Path(MOD_PATH) / asset["bundled"]
+        return Path(jcy_config.SETTINGS.get(ASSET_PATH) or "") / asset.get("file", "")
+
+    def validate_asset_archive(self, asset):
+        path = self.asset_archive_path(asset)
+        if not path.is_file():
+            return f"素材包不存在：{path}"
+        if asset.get("size") and path.stat().st_size != asset["size"]:
+            return "素材包容量不一致，请重新获取素材包。"
+        if asset.get("md5") and not check_file_md5(path, asset["md5"]):
+            return "素材包 MD5 校验失败，请重新获取素材包。"
+        return None
+
+    def _set_nav_edge_asset(self, asset_type, asset_id):
+        previous = jcy_config.ASSET_CONFIG.copy()
+        jcy_config.ASSET_CONFIG[asset_type] = asset_id
+        try:
+            path = Path(ASSETS_PATH)
+            data = json.dumps(jcy_config.ASSET_CONFIG, ensure_ascii=False, indent=2)
+            nav_edge.update_files(path.parent, {path.name: data.encode("utf-8")})
+        except Exception:
+            jcy_config.ASSET_CONFIG.clear()
+            jcy_config.ASSET_CONFIG.update(previous)
+            raise
+
+    def switch_navigation_asset(self, old_asset, new_asset):
+        """切换互斥素材，安装失败时恢复原素材与配置。"""
+        root = Path(MOD_PATH)
+        try:
+            validation = self.validate_asset_archive(new_asset)
+            if validation:
+                return err_result(validation)
+            with zipfile.ZipFile(self.asset_archive_path(ASSET_DICT[nav_edge.NAV_EDGE_ID])) as archive:
+                names = set(archive.namelist())
+            names.update(ASSET_DICT[913]["list"])
+            names.update(name + suffix for name in list(names) for suffix in (".tmp", ".bak"))
+            names.add(nav_edge.BACKUP)
+            original = nav_edge.read_files(root, names)
+            config_path = Path(ASSETS_PATH)
+            config_backup = nav_edge.read_files(config_path.parent, [config_path.name])
+            config = jcy_config.ASSET_CONFIG.copy()
+            try:
+                result = self.remove_asset(old_asset)
+                if result.get("ok"):
+                    result = self.apply_asset(new_asset)
+                if not result.get("ok"):
+                    raise RuntimeError(result.get("message"))
+                return result
+            except Exception:
+                nav_edge.update_files(root, original)
+                nav_edge.update_files(config_path.parent, config_backup)
+                jcy_config.ASSET_CONFIG.clear()
+                jcy_config.ASSET_CONFIG.update(config)
+                raise
+        except Exception as error:
+            return err_result(f"切换寻路素材失败：{error}")
+
     def scan_asset_package(self):
         """扫描素材包"""
-        asset_dir = jcy_config.SETTINGS.get(ASSET_PATH)
-        if not asset_dir:
-            return
-        
         jcy_config.ASSET_PACKAGE.clear()
         jcy_config.ASSET_COUNT.clear()
 
         for asset in ASSETS:
             asset_id = asset["id"]
             asset_type = asset["type"]
-            asset_size = asset.get("size", 0) 
-            asset_md5 = asset.get("md5", "")
-            asset_file = asset.get("file", "")
-            asset_path = os.path.join(asset_dir, asset_file)
-
-            jcy_config.ASSET_PACKAGE[asset_id] =  (
-                os.path.exists(asset_path) 
-                and os.path.getsize(asset_path) == asset_size
-                and check_file_md5(asset_path, asset_md5) 
+            jcy_config.ASSET_PACKAGE[asset_id] = (
+                bool(asset.get("bundled") or jcy_config.SETTINGS.get(ASSET_PATH))
+                and self.validate_asset_archive(asset) is None
             )
 
-            
             jcy_config.ASSET_COUNT[asset_type] = (
                 jcy_config.ASSET_COUNT.get(asset_type, 0) + 1
             )
@@ -92,25 +142,24 @@ class FileOperations:
 
         asset_id = asset.get("id")
         asset_type = asset.get("type")
-        asset_dir = jcy_config.SETTINGS.get(ASSET_PATH)
+        current = jcy_config.ASSET_CONFIG.get(asset_type, 0)
+        if asset_id in (913, nav_edge.NAV_EDGE_ID) and current not in (0, asset_id):
+            return err_result("请先移除已应用的寻路素材。")
+        if asset_id == 913 and (Path(MOD_PATH) / nav_edge.BACKUP).exists():
+            return err_result("请先移除 D2RNavEdge 动态寻路素材。")
 
-        zip_file = asset.get("file", "")
-        zip_path = os.path.join(asset_dir, zip_file)
+        validation = self.validate_asset_archive(asset)
+        if validation:
+            return err_result(validation)
+        zip_path = self.asset_archive_path(asset)
 
-        # --- 校验素材包 ---
-        # 1. 先检查 zip 包是否存在
-        if not os.path.exists(zip_path):
-            return err_result(f"文件:{zip_path} 不存在, 请先下载素材包.")
-
-        # 2. 检查 zip 包大小是否一致
-        expected_size = asset.get("size", 0)
-        if expected_size and os.path.getsize(zip_path) != expected_size:
-            return err_result(f"素材包容量不一致，请重新下载更新素材包.")
-
-        # 3. 检查 zip 包 MD5 是否一致
-        zip_md5 = asset.get("md5", "")
-        if zip_md5 and not check_file_md5(zip_path, zip_md5):
-            return err_result(f"素材包 MD5 校验失败，请重新下载更新素材包.")
+        if asset_id == nav_edge.NAV_EDGE_ID:
+            try:
+                nav_edge.install(Path(MOD_PATH), zip_path,
+                                 lambda: self._set_nav_edge_asset(asset_type, asset_id))
+                return ok_result(f"{asset['name']} 已应用。")
+            except Exception as error:
+                return err_result(f"应用寻路素材失败：{error}")
 
         tmp_dir = None
         try:
@@ -154,6 +203,18 @@ class FileOperations:
     def remove_asset(self, asset: dict) -> dict:
         """素材包-移除"""
         asset_type = asset.get("type")
+
+        asset_id = asset.get("id")
+        if asset_id in (913, nav_edge.NAV_EDGE_ID):
+            if jcy_config.ASSET_CONFIG.get(asset_type) != asset_id:
+                return err_result("这套寻路素材当前未启用。")
+            if asset_id == nav_edge.NAV_EDGE_ID:
+                try:
+                    nav_edge.uninstall(Path(MOD_PATH),
+                                       lambda: self._set_nav_edge_asset(asset_type, 0))
+                    return ok_result(f"{asset['name']} 已移除。")
+                except Exception as error:
+                    return err_result(f"移除寻路素材失败：{error}")
 
         # 1.从mod移除素材包文件
         for f in asset.get('list', []):
@@ -403,6 +464,11 @@ class FileOperations:
         count = 0
         for file in files:
             try:
+                if file in nav_edge.TOGGLED and (Path(MOD_PATH) / nav_edge.BACKUP).is_file():
+                    package = self.asset_archive_path(ASSET_DICT[nav_edge.NAV_EDGE_ID])
+                    nav_edge.set_environment_option(Path(MOD_PATH), package, file, isEnabled)
+                    count += 1
+                    continue
                 target_file = os.path.join(MOD_PATH, file)
                 temp_file = target_file + ".tmp"
 

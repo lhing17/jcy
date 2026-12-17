@@ -2083,6 +2083,10 @@ class AssetSelectionDialog(tk.Toplevel):
         for b in (b_preview, b_download, b_apply, b_delete):
             b.pack(side='left', padx=4, ipadx=4)
 
+        if asset.get("bundled"):
+            for button in (b_preview, b_download, b_delete):
+                button.pack_forget()
+
         frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'delete': b_delete}
         return frame
 
@@ -2189,6 +2193,17 @@ class AssetSelectionDialog(tk.Toplevel):
                 old_asset = ASSET_DICT.get(old_asset_id)
                 if not old_asset:
                     messagebox.showerror("错误", f"找不到原素材包：{old_asset_id}")
+                    return
+
+                if old_asset.get("id") != asset.get("id") and (old_asset.get("bundled") or asset.get("bundled")):
+                    result = self.controller.file_operations.switch_navigation_asset(old_asset, asset)
+                    if result.get("ok"):
+                        messagebox.showinfo("完成", result.get("message"))
+                    else:
+                        messagebox.showerror("错误", result.get("message"))
+                    return
+                if old_asset.get("bundled"):
+                    messagebox.showinfo("完成", "此素材包已应用。")
                     return
 
                 remove_result = self.controller.file_operations.remove_asset(old_asset)
