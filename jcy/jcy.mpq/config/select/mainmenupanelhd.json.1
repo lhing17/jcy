@@ -1,0 +1,333 @@
+{
+    "type": "MainMenuHDPanel",
+    "name": "MainMenuPanel",
+    "fields": {
+        "fitToParent": true,
+        "onlinePlayButtonPosition": {
+            "x": -624,
+            "y": 1865
+        },
+        "offlinePlayButtonPosition": {
+            "x": -305,
+            "y": 1865
+        },
+        "playerClassScale": [
+            {
+                "playerClass": "Assassin",
+                "scale": 1.12
+            },
+            {
+                "playerClass": "Amazon",
+                "scale": 1.05
+            },
+            {
+                "playerClass": "Druid",
+                "scale": 0.97
+            },
+            {
+                "playerClass": "Sorceress",
+                "scale": 1.08
+            }
+        ],
+        "deadHardcoreTint": {
+            "r": 1.0,
+            "g": 0.3,
+            "b": 0.3,
+            "a": 1.0
+        }
+    },
+    "children": [
+        {
+            "type": "TimerWidget",
+            "name": "JcyLoadLobby",
+            "fields": {
+                "time": 0.01,
+                "message": "PanelManager:OpenPanel:JcyLobbyBackgroundPanel"
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "NormalGame",
+            "fields": {
+                "anchor": {
+                    "x": 1
+                },
+                "rect": {
+                    "x": -960,
+                    "y": 0,
+                    "scale": 0.8
+                },
+                "filename": "jcy\\buttons\\NormalGame",
+                "hoveredFrame": 1,
+                "pressedFrame": 2,
+                "tooltipString": "@strCreateGameNormalText",
+                "onClickMessage": "CharacterSelect:LoadCharacter:0",
+                "focusIndicatorVisible": true
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "NightmareGame",
+            "fields": {
+                "anchor": {
+                    "x": 1
+                },
+                "rect": {
+                    "x": -960,
+                    "y": 160,
+                    "scale": 0.8
+                },
+                "filename": "jcy\\buttons\\NightmareGame",
+                "hoveredFrame": 1,
+                "pressedFrame": 2,
+                "tooltipString": "@strCreateGameNightmareText",
+                "onClickMessage": "CharacterSelect:LoadCharacter:1",
+                "focusIndicatorVisible": true
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "HellGame",
+            "fields": {
+                "anchor": {
+                    "x": 1
+                },
+                "rect": {
+                    "x": -960,
+                    "y": 320,
+                    "scale": 0.8
+                },
+                "filename": "jcy\\buttons\\HellGame",
+                "hoveredFrame": 1,
+                "pressedFrame": 2,
+                "tooltipString": "@strCreateGameHellText",
+                "onClickMessage": "CharacterSelect:LoadCharacter:2",
+                "focusIndicatorVisible": true
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "Options",
+            "fields": {
+                "anchor": {
+                    "x": 1
+                },
+                "rect": {
+                    "x": -960,
+                    "y": 480,
+                    "scale": 0.8
+                },
+                "filename": "jcy\\buttons\\Options",
+                "hoveredFrame": 1,
+                "pressedFrame": 2,
+                "tooltipString": "@Options",
+                "onClickMessage": "PanelManager:OpenPanel:OnlineGameSettingsPanel",
+                "focusIndicatorVisible": true
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "Friends",
+            "fields": {
+                "anchor": {
+                    "x": 1
+                },
+                "rect": {
+                    "x": -960,
+                    "y": 640,
+                    "scale": 0.8
+                },
+                "filename": "jcy\\buttons\\Friends",
+                "hoveredFrame": 1,
+                "pressedFrame": 2,
+                "tooltipString": "@FriendsList",
+                "onClickMessage": "PanelManager:TogglePanel:FriendsListPanel",
+                "focusIndicatorVisible": true
+            }
+        },
+        {
+            "type": "RectangleWidget",
+            "name": "PlayerInfoContainer",
+            "fields": {
+                "anchor": {
+                    "x": 1.0
+                },
+                "rect": {
+                    "x": -1740,
+                    "y": 1400,
+                    "width": 930,
+                    "height": 420
+                },
+                "color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "children": [
+                {
+                    "type": "TextBoxWidget",
+                    "name": "UsabilityWarning",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "@GameJoinDoesNotMeetRequirements"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "LevelRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 60,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "You cannot use this character"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "DifficultyRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 120,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "You cannot use this character"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "LadderRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 180,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "You cannot use this character"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "HardcoreRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 240,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "You cannot use this character"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "ExpansionRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 300,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "You cannot use this character"
+                    }
+                },
+                {
+                    "type": "TextBoxWidget",
+                    "name": "OnlineRequirement",
+                    "fields": {
+                        "rect": {
+                            "x": 0,
+                            "y": 360,
+                            "width": 841
+                        },
+                        "fontType": "16pt",
+                        "style": {
+                            "pointSize": "$MediumFontSize",
+                            "alignment": {
+                                "h": "center",
+                                "v": "center"
+                            },
+                            "dropShadow": "$DefaultDropShadow",
+                            "spacing": "$ReducedSpacing",
+                            "fontColor": "$CharacterListDetailsColor"
+                        },
+                        "text": "@GameJoinOnlineCharacter"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -81,6 +81,9 @@ class FeatureController:
         if need_upgrade:
             self.upgrade_setting()
 
+        # D2R游戏版本号检查/更新
+        self.file_operations.modify_data_version_build()
+
         # 初始化 UI (根据jcy_model, 并设置默认值)
         self.feature_config.all_features_config
         self.feature_view = FeatureView(master, self.feature_config.all_features_config, self)
@@ -116,19 +119,33 @@ class FeatureController:
             self._sync_config_mods(dialog)
 
             # 应用素材包
+            asset_modifed = False
             for asset_type, asset_id in jcy_config.ASSET_CONFIG.items():
                 if asset_id != 0:
                     asset = ASSET_DICT.get(asset_id)
+
+                    # 防御性代码：防止配置中的 asset_id 意外在全局字典中找不到
+                    if not asset:
+                        jcy_config.ASSET_CONFIG[asset_type] = 0
+                        asset_modifed = True
+                        continue
+                    
                     result = self.file_operations.apply_asset(asset)
                     if result.get("ok"):
                         if dialog:
                             dialog.log(f"{asset.get('name')} 应用成功.")
                             print(f"{asset.get('name')} 应用成功.")
                     else:
+                        # 应用失败, 素材管理对应类型修改为未配置
+                        jcy_config.ASSET_CONFIG[asset_type] = 0
+                        asset_modifed = True
                         if dialog:
                             dialog.log(f"{asset.get('name')} 应用失败, {result.get('message')}")
                             print(f"{asset.get('name')} 应用失败, {result.get('message')}")
                     dialog.step()
+
+            if asset_modifed:
+                self.file_operations.save_asset_config()
 
             if dialog:
                 dialog.log("✅ 升级完成!")
@@ -163,8 +180,8 @@ class FeatureController:
             Function.ZHCN.value: self.file_operations.modify_zhCN_language,
             # 暴雪国际服语言翻译(装备/道具/符文/符文之语)
             Function.ZHTW.value: self.file_operations.modify_zhTW_language,
-            # 数据版本
-            Function.DATA_VERSION_BUILD.value: self.file_operations.modify_data_version_build,
+            # 游戏服(数据版本)
+            Function.SERVER_GAME_VERSION.value: self.file_operations.modify_data_version_build,
             # 背景板透明度
             Function.BACKGROUND_COLOR.value: self.file_operations.modify_background_color,
             # 弓弩弹药量提示
@@ -176,17 +193,23 @@ class FeatureController:
             Function.ACT4_WAYPOINT_7.value: self.file_operations.modify_act_info,
             Function.ACT4_WAYPOINT_8.value: self.file_operations.modify_act_info,
             Function.ACT4_WAYPOINT_9.value: self.file_operations.modify_act_info,
+            # 迷你盒子位置
+            Function.MINI_CUBE.value: self.file_operations.modify_mini_cube,
+            # 迷你按钮栏
+            Function.MINI_BUTTONS.value: self.file_operations.modify_mini_buttons,
+            # 显示物品开关
+            Function.SHOW_ITEMS_SWITCH.value: self.file_operations.switch_show_items,
+            # 显示物品设置
+            Function.SHOW_ITEMS_SETTING.value: self.file_operations.modify_show_items,
+            # 正副手提示开关
+            Function.WEAPON_SWAP_SWITCH.value: self.file_operations.switch_weapon_swap,
+            # 正副手提示设置
+            Function.WEAPON_SWAP_SETTING.value: self.file_operations.modify_weapon_swap,
 
-            # 游戏设置
-            Function.GAME_SETTING.value: self.file_operations.select_game_setting,
-            # 游戏设置2
-            Function.GAME_SETTING2.value: self.file_operations.select_game_setting2,
             # 控件设置
             Function.CONTROLS_SETTING.value: self.file_operations.select_controls_setting,
             # ESC设置
             Function.ESC_SETTING.value: self.file_operations.modify_esc_func,
-            # 迷你盒子位置
-            Function.MINI_CUBE.value: self.file_operations.modify_mini_cube,
             # 传送门皮肤
             Function.PORTAL_SKIN.value: self.file_operations.select_town_portal,
             # 生命法力格式
@@ -205,8 +228,6 @@ class FeatureController:
             Function.DOWNSTAIRS_POINTER.value: self.file_operations.modify_downstairs_pointer,
             # 环境-邻区指引
             Function.NEXTAREA_POINTER.value: self.file_operations.modify_nextarea_pointer,
-            # 环境-祭坛指引
-            Function.SHRINE_POINTER.value: self.file_operations.modify_shrine_pointer,
 
 
             # 通用设置
@@ -227,15 +248,13 @@ class FeatureController:
             Function.WAR_SETTING.value: self.file_operations.warlock_setting,
             # 凯恩
             Function.CAIN_SETTING.value: self.file_operations.cain_setting,
+            # 抗性面板
+            Function.RES_PANEL.value: self.file_operations.select_res_panel,
             # 技能结束提示音
             Function.SKILL_OFF_SOUNDS.value: self.file_operations.skill_off_sounds,
 
-            # 佣兵-图标位置
-            Function.MERCENARY_LOCATION.value: self.file_operations.select_hireables_panel,
-            # 佣兵-坐标 x HUD100%
-            Function.MERCENARY_100.value: self.file_operations.mercenary_coordinate,
-            # 怪物-配置
-            Function.MONSTER_SETTING.value: self.file_operations.select_monster_setting,
+            # 佣兵-头像设置
+            Function.MERCENARY_SETTING.value: self.file_operations.modify_mercenary_setting,
             # 怪物-光源
             Function.MONSTER_LIGHT.value: self.file_operations.select_monster_light,
             # 怪物-血条样式
@@ -261,29 +280,94 @@ class FeatureController:
             Function.UNIQUE_COLOR.value: self.file_operations.modify_unique_color,
             # 装备-开启投掷特效
             Function.MODEL_EFFECTS.value: self.file_operations.select_model_eccects,
-            # 符文&符文之语设置
+            # 符文&符文之语&符文颜色设置
             Function.ITEM_RUNE_SETTING1.value: self.file_operations.modify_item_rune,
             Function.ITEM_RUNE_SETTING2.value: self.file_operations.modify_item_rune,
+            Function.RUNE_COLOR.value: self.file_operations.modify_item_rune,
             # ★物品名称★
             Function.ITEM_NAME_STAR.value: self.file_operations.modify_item_name_star,
             # 道具-提醒
             Function.ITEM_NOTIFICATION.value: self.file_operations.modify_item_notification,
-            # 藍裝染色
-            Function.MAGIC_ITEM.value: self.file_operations.modify_magic_affixs,
-
+            
             # --- Switch区 ---
+            # 环境.动画.屏蔽(启动/开场/过场/结尾动画)
+            Function.ENV_ANIMATION_BLOCK.value: self.file_operations.switch_animation_block,
+            # 环境.元素.隐藏(提升加载速度, 碰撞体积仍然存在)
+            Function.ENV_ELEMENT_HIDE.value: self.file_operations.switch_element_hide,
+            # 环境.A1高塔地牢.添加方向指引
+            Function.ENV_TOWER_CELLAR_ADD_POINTER.value: self.file_operations.switch_tower_cellar_pointer,
+            # 环境.A2墓穴.添加方向指引
+            Function.ENV_TOMB_ADD_POINTER.value: self.file_operations.switch_tomb_pointer,
+            # 环境.A3憎恨囚牢.添加方向指引
+            Function.ENV_HATE_DURANCE_ADD_POINTER.value: self.file_operations.switch_hate_durance_pointer,
+            # 环境.A5世界之石要塞.添加方向指引
+            Function.ENV_WORLD_STONE_ADD_POINTER.value: self.file_operations.switch_world_stone_pointer,
+            # 环境.天气事件.移除恐怖区域切换效果
+            Function.ENV_WEATHER_EVENT_TERROR_ZONE.value: self.file_operations.switch_event_terror_zone,
+            # 环境.场景.提升亮度
+            Function.ENV_VIS_BRIGHTEN.value: self.file_operations.switch_env_vis_brighten,
+
+            # Excel.关卡区域.怪物隔墙可见(不论视野)
+            Function.EXCEL_LEVELS_MONSTER_DRAW.value: self.file_operations.switch_monster_draw,
+            # Excel.怪物属性.Automap动态可见(怪物血条,词缀隐藏)
+            Function.EXCEL_MONSTATS_AUTOMAP.value: self.file_operations.switch_excel_monstats_automap,
+            # Excel.状态.寻找药水/物品后尸体消失
+            Function.EXCEL_STATES_REMOVE_BODY.value: self.file_operations.switch_excel_states_remove_body,
+
+            # 物品.模型.隐藏头盔&头环(地面掉落模型也会隐藏, 请注意开启Alt)
+            Function.ITEMS_MODEL_HIDE_HELMET.value: self.file_operations.switch_items_model_hide_helmet,
+            
             # 本地化.日期格式.开启'年-月-日 时:分:秒'
             Function.LOCAL_DATE_FORMAT_TIMESTAMP.value: self.file_operations.switch_date_format_timestamp,
             # 本地化.地表暗黑.增加进度标注
             Function.LOCAL_DIABLO_CLONE_ADD_PROGRESS.value: self.file_operations.switch_diablo_clone_progress,
+            # 本地化.使者.增加等级标注
+            Function.LOCAL_HERALD_ADD_LEVEL.value: self.file_operations.switch_herald_level,
+            
+            # 布局.敌意.强化展示效果
+            Function.LAYOUTS_HOSTILITY_SCALE_UP.value: self.file_operations.switch_hostility_scale_up,
+            # 布局.角色选择.扩展选择框紧凑化(显示更多角色)
+            Function.LAYOUTS_CHARACTER_SELECT_EXTRA.value: self.file_operations.switch_character_select,
+            # 布局.角色属性.扩展(添加各职业施法档位提示)
+            Function.LAYOUTS_CHARACTER_STATS_EXTRA.value: self.file_operations.switch_character_stats,
+            # 布局.好友功能菜单.放大
+            Function.LAYOUTS_CONTEXTMENU_ZOOMIN.value: self.file_operations.switch_contextmenu_zoomin,
+            # 布局.佣兵面板.扩展(增加佣兵信息提示)
+            Function.LAYOUTS_HIRELING_INVENTORY_EXTRA.value: self.file_operations.switch_hireling_extra,
             # 布局.物品栏.联动打开迷你盒子
             Function.LAYOUTS_INVENTORY_ADD_CUBE.value: self.file_operations.switch_inventory_cube,
-            # 布局.储物箱.快速存/取款
-            Function.LAYOUTS_BANK_CONFIRM_GOLD.value: self.file_operations.switch_confirm_gold,
-            # 怪物.使者.增加等级标注
-            Function.MONSTER_HERALD_ADD_LEVEL.value: self.file_operations.switch_herald_level,
+            # 布局.物品栏.扩展(收缩装备槽位&添加迷你盒子/公式提示)
+            Function.LAYOUTS_INVENTORY_EXTRA.value: self.file_operations.switch_inventory_extra,
+            # 布局.主页面.扩展(融合大厅, 移除聊天)
+            Function.LAYOUTS_MAINMENU_EXTRA.value: self.file_operations.switch_mainmenu_extra,
+            # 布局.主菜单.添加快速难度按钮&点击角色创建最高难度游戏
+            Function.LAYOUTS_MAINMENU_QUICKGAME.value: self.file_operations.switch_mainmenu_quickgame,
+            # 布局.面板.隐藏边框&铰链
+            Function.LAYOUTS_PANEL_BORDER_HIDE.value: self.file_operations.switch_panel_border_hide,
+            # 布局.队伍.展示等级/职业/位置
+            Function.LAYOUTS_PARTY_INFO_EXTRA.value: self.file_operations.switch_party_extra,
+            # 布局.暂停面板.增加'重开地狱游戏'按钮
+            Function.LAYOUTS_PAUSE_ADD_HELL.value: self.file_operations.switch_puase_add_hell, 
+            # 布局.商店.左键单击购买
+            Function.LAYOUTS_VENDOR_EXTRA.value: self.file_operations.switch_vendor_extra,
+            
+            # 祭坛.经验祭坛.扩展(增加黑色光圈, 巴尔环)
+            Function.SHRINE_EXPERIENCE_EXTRA.value: self.file_operations.switch_shrine_exprience,
+            # 祭坛.宝石祭坛.扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)
+            Function.SHRINE_GEM_EXTRA.value: self.file_operations.switch_shrine_gem,
+            
+            # 精灵图.迷你盒子.透明化
+            Function.SPRITE_CUBE_TRANSPARENT.value: self.file_operations.switch_cube_transparent,
+            # 对象.箱子.增加蓝色火苗
+            Function.OBJECTS_CHEST_ADD_FLAME.value: self.file_operations.switch_chest_add_flame,
             # 对象.Act5邪龛.增加光照效果
             Function.OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT.value: self.file_operations.switch_ice_cave_evil_urn_light,
+            
+            # 纹理.屏幕四角.祛除黑雾
+            Function.TEXTURES_CORNER_SHADOW.value: self.file_operations.switch_textures_vignette,
+            # 特效.危险怪物.添加叹号警示(冥河娃娃, 夜神, 电鬼类)
+            Function.VFX_MONSTER_DANGER.value: self.file_operations.switch_monster_danger,
+        
         }
 
 

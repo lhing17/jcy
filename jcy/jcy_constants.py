@@ -17,18 +17,23 @@ WM_SHOW_WINDOW = 0x5000
 APP_NAME = "jcy控制器"
 
 # MOD版本
-APP_VERSION = "v1.5.7"
+APP_VERSION = "v1.7.0"
 
 # 发布日期
-APP_DATE = "20260619"
+APP_DATE = "20261211"
 
 # 控制器全称
 APP_FULL_NAME = f"{APP_NAME}_{APP_VERSION}"
 
+D2R_DATA_VERSION_URL = (
+    "https://gist.githubusercontent.com/jcymeow/"
+    "458cf103c56cd62d5b14eb9a65b9e4cd/raw/dataversionbuild.txt"
+)
+
 # 控制器窗口默认大小
 APP_SIZE = {
-    "width": 754,
-    "height": 800,
+    "width": 900,
+    "height": 900,
 }
 
 # 区服地址
@@ -60,7 +65,6 @@ LOCAL_FILES = [
     "item-nameaffixes.json",
     "item-names.json",
     "item-runes.json",
-    "jcy.json",
     "keybinds.json",
     "levels.json",
     "mercenaries.json",
@@ -95,6 +99,8 @@ class Assets(Enum):
     BANK = "Bank"
     CJW = "CJW"
     AUTOMAP = "Automap"
+    SPRITE = "Sprite"
+    ARCANE = "Arcane"
     AMA = "Ama"
     SOR = "Sor"
     NEC = "Nec"
@@ -127,6 +133,7 @@ ARRAY = "Array"
 SELECT = "Select"
 SEPARATOR = "Separator"
 LOCATION = "Location"
+WINDOWS = "Windows"
 # Controller Type -->
 
 # 道具提醒 Keys
@@ -139,6 +146,77 @@ ITEM_NOTIFICATIONS = [
     "pk1", "pk2", "pk3",
     "xa1", "xa2", "xa3", "xa4", "xa5",
 ]
+
+# 小站dict
+WAYPOINT_DICT = {
+    "": "-",
+    "Act 1 - Town": "Act1 俠盜營地",
+    "Act 1 - Wilderness 2": "Act1 冰冷之原",
+    "Act 1 - Wilderness 3": "Act1 亂石曠野",
+    "Act 1 - Wilderness 4": "Act1 黑暗森林",
+    "Act 1 - Wilderness 5": "Act1 黑色荒地",
+    "Act 1 - Courtyard 1": "Act1 外側迴廊",
+    "Act 1 - Jail 1": "Act1 監牢第一層",
+    "Act 1 - Courtyard 2": "Act1 內側迴廊",
+    "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
+    "Act 2 - Town": "Act2 魯高因",
+    "Act 2 - Sewer 1 B": "Act2 下水道第二層",
+    "Act 2 - Desert 2": "Act2 乾土高地",
+    "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
+    "Act 2 - Desert 3": "Act2 遙遠的緑洲",
+    "Act 2 - Desert 4": "Act2 失落古城",
+    "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
+    "Act 2 - Arcane": "Act2 秘法聖殿",
+    "Act 2 - Valley of the Kings": "Act2 賢者之谷",
+    "Act 3 - Town": "Act3 庫拉斯特港口",
+    "Act 3 - Jungle 1": "Act3 蜘蛛森林",
+    "Act 3 - Jungle 2": "Act3 大沼澤",
+    "Act 3 - Jungle 3": "Act3 剝皮叢林",
+    "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
+    "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
+    "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
+    "Act 3 - Travincal": "Act3 崔凡克",
+    "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
+    "Act 4 - Town": "Act4 混沌界要塞",
+    "Act 4 - Mesa 3": "Act4 罪罰之城",
+    "Act 4 - Lava 1": "Act4 火焰之河",
+    "Act 5 - Town": "Act5 哈洛加斯",
+    "Act 5 - Barricade 1": "Act5 冰凍高地",
+    "Act 5 - Barricade 2": "Act5 亞瑞特高原",
+    "Act 5 - Ice Cave 1": "Act5 水晶通道",
+    "Act 5 - Ice Cave 2": "Act5 冰河小徑",
+    "Act 5 - Temple 2": "Act5 痛苦之廳",
+    "Act 5 - Barricade Snow": "Act5 冰凍苔原",
+    "Act 5 - Ice Cave 3": "Act5 先祖之路",
+    "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
+}
+
+WORD_COLOR = {
+    "": "默认",
+    "ÿc1": "珊瑚红 #FF5151",
+    "ÿc6": "暗夜黑 #010101",
+    "ÿc;": "电光紫 #B001FF",
+    "ÿcM": "迷幻紫 #9F4FFC",
+    "ÿcK": "石板灰 #676767",
+    "ÿc2": "荧光绿 #01FF01",
+    "ÿc7": "暗金色 #D1C480",
+    "ÿcA": "深草绿 #018301",
+    "ÿcO": "电光青 #08A8DE",
+    "ÿcT": "铁锈红 #D14242",
+    "ÿc8": "琥珀金 #FFAA01",
+    "ÿc<": "翡翠绿 #01CA01",
+    "ÿcP": "芭比粉 #FF83FF",
+    "ÿcU": "淡冰蓝 #85C7FF",
+    "ÿc4": "香槟金 #C9B57A",
+    "ÿc9": "柠檬黄 #FFFF68",
+    "ÿcC": "电光绿 #01FC01",
+    "ÿcQ": "薰衣蓝 #ACACFF",
+    "ÿcV": "正红色 #FF0101",
+    "ÿc5": "暗铁灰 #6D6D6D",
+    "ÿc0": "极光白 #FFFFFF",
+    "ÿcE": "亮灰色 #F0F0F0",
+    "ÿcS": "月光黄 #FFFF79",
+}
 
 # 恐怖区域API
 TERROR_ZONE_API = {
@@ -827,7 +905,7 @@ CUSTOM_SOUNDS = {
     "holyshield_off":     {True: r"skill\holyshield_off.flac",     False: r"none.flac",                 "path": "data/hd/global/sfx/skill/holyshield_off.flac"},
     "cyclonearmor_off":   {True: r"skill\cyclonearmor_off.flac",   False: r"none.flac",                 "path": "data/hd/global/sfx/skill/cyclonearmor_off.flac"},
     "quickness_off":      {True: r"skill\quickness_off.flac",      False: r"none.flac",                 "path": "data/hd/global/sfx/skill/quickness_off.flac"},
-    "bladeshield_off":    {True: r"skill\bladeshield_off",         False: r"none.flac",                 "path": "data/hd/global/sfx/skill/bladeshield_off.flac"},
+    "bladeshield_off":    {True: r"skill\bladeshield_off.flac",    False: r"none.flac",                 "path": "data/hd/global/sfx/skill/bladeshield_off.flac"},
     "wolf_off":           {True: r"skill\wolf_off.flac",           False: r"none.flac",                 "path": "data/hd/global/sfx/skill/wolf_off.flac"},
     "bear_off":           {True: r"skill\bear_off.flac",           False: r"none.flac",                 "path": "data/hd/global/sfx/skill/bear_off.flac"},
     "frozenarmor_off":    {True: r"skill\frozenarmor_off.flac",    False: r"none.flac",                 "path": "data/hd/global/sfx/skill/frozenarmor_off.flac"},
@@ -1338,11 +1416,553 @@ SKILL_LOGO = {
     },
 }
 
+# MONSTATS.TXT 配置
+MONSTATS_CONFIG = {
+    "arach1": "Arach",
+    "arach2": "SandFisher",
+    "arach3": "PoisonSpinner",
+    "arach4": "FlameSpider",
+    "arach5": "SpiderMagus",
+    "arach6": "Arach",
+    "arach7": "Arach",
+    "baboon1": "DuneBeast",
+    "baboon2": "RockDweller",
+    "baboon3": "JungleHunter",
+    "baboon4": "DoomApe",
+    "baboon5": "TempleGuard",
+    "baboon6": "NightMarauder",
+    "baboon7": "TempleGuard",
+    "baboon8": "TempleGuard",
+    "batdemon1": "DesertWing",
+    "batdemon2": "Fiend",
+    "batdemon3": "Gloombat",
+    "batdemon4": "BloodDiver",
+    "batdemon5": "DarkFamiliar",
+    "batdemon6": "Gloombat",
+    "batdemon7": "Fiend",
+    "bighead1": "Afflicted",
+    "bighead10": "Damned",
+    "bighead2": "Tainted",
+    "bighead3": "Misshapen",
+    "bighead4": "Disfigured",
+    "bighead5": "Damned",
+    "bighead6": "Afflicted",
+    "bighead7": "Tainted",
+    "bighead8": "Misshapen",
+    "bighead9": "Disfigured",
+    "bloodlord1": "Blood Lord1",
+    "bloodlord2": "Blood Lord2",
+    "bloodlord3": "Blood Lord3",
+    "bloodlord4": "Blood Lord4",
+    "bloodlord5": "Blood Lord5",
+    "bloodlord6": "Blood Lord1",
+    "bloodlord7": "Blood Lord4",
+    "blunderbore1": "Blunderbore",
+    "blunderbore2": "Gorbelly",
+    "blunderbore3": "Mauler",
+    "blunderbore4": "Urdar",
+    "blunderbore5": "Blunderbore",
+    "blunderbore6": "Mauler",
+    "bonefetish1": "Undead RatMan",
+    "bonefetish2": "Undead Fetish",
+    "bonefetish3": "Undead Flayer",
+    "bonefetish4": "Undead SoulKiller",
+    "bonefetish5": "Undead StygianDoll",
+    "bonefetish6": "Undead StygianDoll",
+    "bonefetish7": "Undead SoulKiller",
+    "brute1": "GargantuanBeast",
+    "brute2": "Brute",
+    "brute3": "Yeti",
+    "brute4": "Crusher",
+    "brute5": "WailingBeast",
+    "cantor1": "Sexton",
+    "cantor2": "Cantor",
+    "cantor3": "Heirophant",
+    "cantor4": "Heirophant",
+    "cantor5": "Heirophant",
+    "cantor6": "Heirophant",
+    "catapult1": "CatapultS",
+    "catapult2": "CatapultE",
+    "catapult3": "CatapultSiege",
+    "catapult4": "CatapultW",
+    "catapultspotter1": "Catapult Spotter S",
+    "catapultspotter2": "Catapult Spotter E",
+    "catapultspotter3": "Catapult Spotter Siege",
+    "catapultspotter4": "Catapult Spotter W",
+    "clawviper1": "TombViper",
+    "clawviper10": "SerpentMagus",
+    "clawviper2": "ClawViper",
+    "clawviper3": "Salamander",
+    "clawviper4": "PitViper",
+    "clawviper5": "SerpentMagus",
+    "clawviper6": "ClawViper",
+    "clawviper7": "PitViper",
+    "clawviper8": "Salamander",
+    "clawviper9": "TombViper",
+    "corruptrogue1": "DarkHunter",
+    "corruptrogue2": "VileHunter",
+    "corruptrogue3": "DarkStalker",
+    "corruptrogue4": "BlackRogue",
+    "corruptrogue5": "FleshHunter",
+    "corruptrogue6": "FleshHunter",
+    "cowking": "Hell Bovine",
+    "cr_archer1": "DarkRanger",
+    "cr_archer2": "VileArcher",
+    "cr_archer3": "DarkArcher",
+    "cr_archer4": "BlackArcher",
+    "cr_archer5": "FleshArcher",
+    "cr_archer6": "VileArcher",
+    "cr_archer7": "DarkArcher",
+    "cr_archer8": "DarkArcher",
+    "cr_lancer1": "DarkSpearwoman",
+    "cr_lancer2": "VileLancer",
+    "cr_lancer3": "DarkLancer",
+    "cr_lancer4": "BlackLancer",
+    "cr_lancer5": "FleshLancer",
+    "cr_lancer6": "VileLancer",
+    "cr_lancer7": "DarkLancer",
+    "cr_lancer8": "BlackLancer",
+    "cr_lancer9": "BlackLancer",
+    "crownest1": "FoulCrowNest",
+    "crownest2": "BloodHawkNest",
+    "crownest3": "BlackVultureNest",
+    "crownest4": "CloudStalkerNest",
+    "darkelder": "PlagueBearer",
+    "deathmauler1": "Death Mauler1",
+    "deathmauler2": "Death Mauler2",
+    "deathmauler3": "Death Mauler3",
+    "deathmauler4": "Death Mauler4",
+    "deathmauler5": "Death Mauler5",
+    "deathmauler6": "Death Mauler1",
+    "dkfig1": "DoomKnight",
+    "dkfig2": "DoomKnight",
+    "dkmag1": "OblivionKnight",
+    "dkmag2": "OblivionKnight",
+    "dkmag3": "OblivionKnight",
+    "doomknight1": "DoomKnight",
+    "doomknight2": "AbyssKnight",
+    "doomknight3": "OblivionKnight",
+    "fallen1": "Fallen",
+    "fallen2": "Carver",
+    "fallen3": "Devilkin",
+    "fallen4": "DarkOne",
+    "fallen5": "WarpedFallen",
+    "fallen6": "Carver",
+    "fallen7": "Devilkin",
+    "fallen8": "DarkOne",
+    "fallenshaman1": "FallenShaman",
+    "fallenshaman2": "CarverShaman",
+    "fallenshaman3": "DevilkinShaman",
+    "fallenshaman4": "DarkShaman",
+    "fallenshaman5": "WarpedShaman",
+    "fallenshaman6": "CarverShaman",
+    "fallenshaman7": "DevilkinShaman",
+    "fallenshaman8": "DarkShaman",
+    "fetish1": "RatMan",
+    "fetish11": "RatMan",
+    "fetish2": "Fetish",
+    "fetish3": "Flayer",
+    "fetish4": "SoulKiller",
+    "fetish5": "StygianDoll",
+    "fetish6": "Flayer",
+    "fetish7": "StygianDoll",
+    "fetish8": "SoulKiller",
+    "fetishblow1": "RatMan",
+    "fetishblow2": "Fetish",
+    "fetishblow3": "Flayer",
+    "fetishblow4": "SoulKiller",
+    "fetishblow5": "StygianDoll",
+    "fetishblow6": "Flayer",
+    "fetishblow7": "StygianDoll",
+    "fetishblow8": "SoulKiller",
+    "fetishshaman1": "RatManShaman",
+    "fetishshaman2": "FetishShaman",
+    "fetishshaman3": "FlayerShaman",
+    "fetishshaman4": "SoulKillerShaman",
+    "fetishshaman5": "StygianDollShaman",
+    "fetishshaman6": "FlayerShaman",
+    "fetishshaman7": "StygianDollShaman",
+    "fetishshaman8": "SoulKillerShaman",
+    "fingermage1": "Groper",
+    "fingermage2": "Strangler",
+    "fingermage3": "StormCaster",
+    "fingermage4": "Strangler",
+    "fingermage5": "StormCaster",
+    "flyingscimitar": "FlyingScimitar",
+    "foulcrow1": "FoulCrow",
+    "foulcrow2": "BloodHawk",
+    "foulcrow3": "BlackRaptor",
+    "foulcrow4": "CloudStalker",
+    "foulcrow5": "FoulCrow",
+    "foulcrow6": "BloodHawk",
+    "foulcrow7": "BlackRaptor",
+    "foulcrow8": "CloudStalker",
+    "frogdemon1": "Swamp Dweller",
+    "frogdemon2": "Bog Creature",
+    "frogdemon3": "Slime Prince",
+    "frozenhorror1": "Frozen Horror1",
+    "frozenhorror2": "Frozen Horror2",
+    "frozenhorror3": "Frozen Horror3",
+    "frozenhorror4": "Frozen Horror4",
+    "frozenhorror5": "Frozen Horror5",
+    "gargoyletrap": "GargoyleTrap",
+    "goatman1": "MoonClan",
+    "goatman10": "DeathClan",
+    "goatman2": "NightClan",
+    "goatman3": "BloodClan",
+    "goatman4": "HellClan",
+    "goatman5": "DeathClan",
+    "goatman6": "MoonClan",
+    "goatman7": "NightClan",
+    "goatman8": "HellClan",
+    "goatman9": "BloodClan",
+    "hellbovine": "Hell Bovine",
+    "imp1": "Imp1",
+    "imp2": "Imp2",
+    "imp3": "Imp3",
+    "imp4": "Imp4",
+    "imp5": "Imp5",
+    "imp6": "Imp1",
+    "imp7": "Imp4",
+    "imp8": "Imp4",
+    "maggot": "Maggot",
+    "maggotbaby1": "SandMaggotYoung",
+    "maggotbaby2": "RockWormYoung",
+    "maggotbaby3": "DevourerYoung",
+    "maggotbaby4": "GiantLampreyYoung",
+    "maggotbaby5": "WorldKillerYoung",
+    "maggotbaby6": "WorldKillerYoung",
+    "maggotegg1": "SandMaggotEgg",
+    "maggotegg2": "RockWormEgg",
+    "maggotegg3": "DevourerEgg",
+    "maggotegg4": "GiantLampreyEgg",
+    "maggotegg5": "WorldKillerEgg",
+    "maggotegg6": "WorldKillerEgg",
+    "maggotqueen1": "SandMaggotQueen",
+    "maggotqueen2": "RockWormQueen",
+    "maggotqueen3": "DevourerQueen",
+    "maggotqueen4": "GiantLampreyQueen",
+    "maggotqueen5": "WorldKillerQueen",
+    "megademon1": "Balrog",
+    "megademon2": "PitLord",
+    "megademon3": "VenomLord",
+    "megademon4": "Balrog",
+    "megademon5": "PitLord",
+    "megademon6": "PitLord",
+    "minion1": "Minionexp",
+    "minion10": "HellSpawn",
+    "minion11": "GreaterHellSpawn",
+    "minion2": "Slayerexp",
+    "minion3": "IceBoar",
+    "minion4": "FireBoar",
+    "minion5": "HellSpawn",
+    "minion6": "IceSpawn",
+    "minion7": "GreaterHellSpawn",
+    "minion8": "GreaterIceSpawn",
+    "minion9": "Slayerexp",
+    "mosquito1": "Sucker",
+    "mosquito2": "Feeder",
+    "mosquito3": "BloodHook",
+    "mosquito4": "BloodWing",
+    "mummy1": "DriedCorpse",
+    "mummy2": "Decayed",
+    "mummy3": "Embalmed",
+    "mummy4": "PreservedDead",
+    "mummy5": "Cadaver",
+    "mummy6": "Cadaver",
+    "overseer1": "OverSeer",
+    "overseer2": "Lasher",
+    "overseer3": "OverLord",
+    "overseer4": "BloodBoss",
+    "overseer5": "HellWhip",
+    "overseer6": "HellWhip",
+    "pantherwoman1": "Huntress",
+    "pantherwoman2": "SaberCat",
+    "pantherwoman3": "NightTiger",
+    "pantherwoman4": "HellCat",
+    "pantherwoman5": "Huntress",
+    "pantherwoman6": "SaberCat",
+    "putriddefiler1": "Putrid Defiler1",
+    "putriddefiler2": "Putrid Defiler2",
+    "putriddefiler3": "Putrid Defiler3",
+    "putriddefiler4": "Putrid Defiler4",
+    "putriddefiler5": "Putrid Defiler5",
+    "quillbear1": "QuillBear",
+    "quillbear2": "SpikeGiant",
+    "quillbear3": "ThornBrute",
+    "quillbear4": "RazorBeast",
+    "quillbear5": "GiantUrchin",
+    "quillrat1": "QuillRat",
+    "quillrat2": "SpikeFiend",
+    "quillrat3": "ThornBeast",
+    "quillrat4": "RazorSpine",
+    "quillrat5": "JungleUrchin",
+    "quillrat6": "QuillRat",
+    "quillrat7": "SpikeFiend",
+    "quillrat8": "RazorSpine",
+    "reanimatedhorde1": "RotWalker",
+    "reanimatedhorde2": "ReanimatedHorde",
+    "reanimatedhorde3": "ProwlingDead",
+    "reanimatedhorde4": "UnholyCorpse",
+    "reanimatedhorde5": "DefiledWarrior",
+    "reanimatedhorde6": "UnholyCorpse",
+    "regurgitator1": "Corpulent",
+    "regurgitator2": "CorpseSpitter",
+    "regurgitator3": "MawFiend",
+    "regurgitator4": "MawFiend",
+    "sandleaper1": "SandLeaper",
+    "sandleaper2": "CaveLeaper",
+    "sandleaper3": "TombCreeper",
+    "sandleaper4": "TreeLurker",
+    "sandleaper5": "RazorPitDemon",
+    "sandleaper6": "CaveLeaper",
+    "sandleaper7": "TombCreeper",
+    "sandmaggot1": "SandMaggot",
+    "sandmaggot2": "RockWorm",
+    "sandmaggot3": "Devourer",
+    "sandmaggot4": "GiantLamprey",
+    "sandmaggot5": "WorldKiller",
+    "sandmaggot6": "WorldKiller",
+    "sandmaggot7": "WorldKiller",
+    "sandraider1": "SandRaider",
+    "sandraider10": "Assailant",
+    "sandraider2": "Marauder",
+    "sandraider3": "Invader",
+    "sandraider4": "Infidel",
+    "sandraider5": "Assailant",
+    "sandraider6": "Marauder",
+    "sandraider7": "Infidel",
+    "sandraider8": "SandRaider",
+    "sandraider9": "Invader",
+    "scarab1": "DungSoldier",
+    "scarab2": "SandWarrior",
+    "scarab3": "Scarab",
+    "scarab4": "SteelWeevil",
+    "scarab5": "AlbinoRoach",
+    "scarab6": "Scarab",
+    "scarab7": "SteelWeevil",
+    "scarab8": "SteelWeevil",
+    "siegebeast1": "Siege Beast",
+    "siegebeast2": "CrushBiest",
+    "siegebeast3": "BloodBringer",
+    "siegebeast4": "GoreBearer",
+    "siegebeast5": "DeamonSteed",
+    "sk_archer1": "SkeletonArcher",
+    "sk_archer10": "HorrorArcher",
+    "sk_archer11": "HorrorArcher",
+    "sk_archer2": "ReturnedArcher",
+    "sk_archer3": "BoneArcher",
+    "sk_archer4": "BurningDeadArcher",
+    "sk_archer5": "HorrorArcher",
+    "sk_archer6": "BurningDeadArcher",
+    "sk_archer7": "BoneArcher",
+    "sk_archer8": "BurningDeadArcher",
+    "sk_archer9": "ReturnedArcher",
+    "skeleton1": "Skeleton",
+    "skeleton2": "Returned",
+    "skeleton3": "BoneWarrior",
+    "skeleton4": "BurningDead",
+    "skeleton5": "Horror",
+    "skeleton6": "BoneWarrior",
+    "skeleton7": "Returned",
+    "skeleton8": "Returned",
+    "skmage_cold1": "ReturnedMage",
+    "skmage_cold2": "BoneMage",
+    "skmage_cold4": "HorrorMage",
+    "skmage_cold5": "BoneMage",
+    "skmage_cold6": "BoneMage",
+    "skmage_fire1": "ReturnedMage",
+    "skmage_fire2": "BoneMage",
+    "skmage_fire3": "BurningDeadMage",
+    "skmage_fire4": "HorrorMage",
+    "skmage_fire5": "ReturnedMage",
+    "skmage_fire6": "BurningDeadMage",
+    "skmage_fire7": "BurningDeadMage",
+    "skmage_ltng1": "ReturnedMage",
+    "skmage_ltng2": "BoneMage",
+    "skmage_ltng3": "BurningDeadMage",
+    "skmage_ltng4": "HorrorMage",
+    "skmage_ltng5": "ReturnedMage",
+    "skmage_ltng6": "HorrorMage",
+    "skmage_ltng7": "HorrorMage",
+    "skmage_pois1": "ReturnedMage",
+    "skmage_pois2": "BoneMage",
+    "skmage_pois3": "BurningDeadMage",
+    "skmage_pois4": "HorrorMage",
+    "skmage_pois5": "HorrorMage",
+    "skmage_pois6": "HorrorMage",
+    "skmage_pois7": "HorrorMage",
+    "slinger1": "Slinger",
+    "slinger2": "SpearCat",
+    "slinger3": "NightSlinger",
+    "slinger4": "HellSlinger",
+    "slinger5": "SpearCat",
+    "slinger6": "NightSlinger",
+    "slinger7": "Slinger",
+    "slinger8": "Slinger",
+    "slinger9": "Slinger",
+    "snowyeti1": "SnowYeti1",
+    "snowyeti2": "SnowYeti2",
+    "snowyeti3": "SnowYeti3",
+    "snowyeti4": "SnowYeti4",
+    "succubus1": "Succubusexp",
+    "succubus2": "VileTemptress",
+    "succubus3": "StygianHarlot",
+    "succubus4": "Hell Temptress",
+    "succubus5": "Blood Temptress",
+    "succubus6": "Succubusexp",
+    "succubus7": "Hell Temptress",
+    "succubus8": "Hell Temptress",
+    "succubuswitch1": "Dominus",
+    "succubuswitch2": "VileWitch",
+    "succubuswitch3": "StygianFury",
+    "succubuswitch4": "Blood Witch",
+    "succubuswitch5": "Hell Witch",
+    "succubuswitch6": "Dominus",
+    "succubuswitch7": "Hell Witch",
+    "succubuswitch8": "VileWitch",
+    "succubuswitch9": "VileWitch",
+    "suckernest1": "SuckerNest",
+    "suckernest2": "FeederNest",
+    "suckernest3": "BloodHookNest",
+    "suckernest4": "BloodWingNest",
+    "suicideminion1": "FanaticMinion",
+    "suicideminion2": "BerserkSlayer",
+    "suicideminion3": "ConsumedIceBoar",
+    "suicideminion4": "ConsumedFireBoar",
+    "suicideminion5": "FrenziedHellSpawn",
+    "suicideminion6": "FrenziedIceSpawn",
+    "suicideminion7": "InsaneHellSpawn",
+    "suicideminion8": "InsaneIceSpawn",
+    "swarm1": "Itchies",
+    "swarm2": "BlackLocusts",
+    "swarm3": "PlagueBugs",
+    "swarm4": "HellSwarm",
+    "swarm5": "HellSwarm",
+    "tentacle1": "WaterWatcherLimb",
+    "tentacle2": "RiverStalkerLimb",
+    "tentacle3": "StygianWatcherLimb",
+    "tentaclehead1": "WaterWatcherHead",
+    "tentaclehead2": "RiverStalkerHead",
+    "tentaclehead3": "StygianWatcherHead",
+    "thornhulk1": "ThornedHulk",
+    "thornhulk2": "BrambleHulk",
+    "thornhulk3": "Thrasher",
+    "thornhulk4": "Spikefist",
+    "thornhulk5": "ThornedHulk",
+    "unraveler1": "HollowOne",
+    "unraveler2": "Guardian",
+    "unraveler3": "Unraveler",
+    "unraveler4": "Horadrim Ancient",
+    "unraveler6": "Guardian",
+    "unraveler7": "Unraveler",
+    "unraveler8": "Horadrim Ancient",
+    "unraveler9": "Horadrim Ancient",
+    "vampire1": "GhoulLord",
+    "vampire2": "NightLord",
+    "vampire3": "DarkLord",
+    "vampire4": "BloodLord",
+    "vampire5": "Banished",
+    "vampire6": "BloodLord",
+    "vampire7": "GhoulLord",
+    "vampire8": "DarkLord",
+    "vampire9": "DarkLord",
+    "vilechild1": "FleshBeast",
+    "vilechild2": "StygianDog",
+    "vilechild3": "GrotesqueWyrm",
+    "vilechild4": "GrotesqueWyrm",
+    "vilechild5": "FleshBeast",
+    "vilemother1": "FleshSpawner",
+    "vilemother2": "StygianHag",
+    "vilemother3": "Grotesque",
+    "vilemother4": "Grotesque",
+    "vilemother5": "FleshSpawner",
+    "vulture1": "CarrionBird",
+    "vulture2": "UndeadScavenger",
+    "vulture3": "HellBuzzard",
+    "vulture4": "WingedNightmare",
+    "vulture5": "CarrionBird",
+    "willowisp1": "Gloam",
+    "willowisp2": "SwampGhost",
+    "willowisp3": "BurningSoul",
+    "willowisp4": "BlackSoul",
+    "willowisp5": "Gloam",
+    "willowisp6": "BlackSoul",
+    "willowisp7": "BurningSoul",
+    "willowisp8": "BurningSoul",
+    "wolfrider1": "WolfRider1",
+    "wolfrider2": "WolfRider2",
+    "wolfrider3": "WolfRider3",
+    "wraith1": "Ghost",
+    "wraith2": "Wraith",
+    "wraith3": "Specter",
+    "wraith4": "Apparition",
+    "wraith5": "DarkShape",
+    "wraith6": "Ghost",
+    "wraith7": "Wraith",
+    "wraith8": "Specter",
+    "wraith9": "Specter",
+    "zealot1": "Zakarumite",
+    "zealot2": "Faithful",
+    "zealot3": "Zealot",
+    "zealot4": "Zealot",
+    "zealot5": "Zealot",
+    "zombie1": "Zombie",
+    "zombie2": "HungryDead",
+    "zombie3": "Ghoul",
+    "zombie4": "DrownedCarcass",
+    "zombie5": "PlagueBearer",
+
+}
+# MONSTATS.ID 黑名单(重点关注)
+MONSTER_BLACKLIST = (
+    "andariel",
+    "baalcrab",
+    "bloodlord1",
+    "bloodlord2",
+    "bloodlord3",
+    "bloodlord4",
+    "bloodlord5",
+    "bloodlord6",
+    "bloodlord7",
+    "bonefetish1",
+    "bonefetish2",
+    "bonefetish3",
+    "bonefetish4",
+    "bonefetish5",
+    "bonefetish6",
+    "bonefetish7",
+    "cowking",
+    "diablo",
+    "diabloclone",
+    "duriel",
+    "hellbovine",
+    "hephasto",
+    "izual",
+    "mephisto",
+    "radament",
+    "smith",
+    "uberandariel",
+    "uberbaal",
+    "uberdiablo",
+    "uberduriel",
+    "uberizual",
+    "ubermephisto",
+    "willowisp1",
+    "willowisp2",
+    "willowisp3",
+    "willowisp4",
+    "willowisp5",
+    "willowisp6",
+    "willowisp7",
+    "willowisp8",
+)
+
 
 class Function(Enum):
     ZHCN = "zhCN"
     ZHTW = "zhTW"
-    DATA_VERSION_BUILD = "DataVersionBuild"
+    SERVER_GAME_VERSION = "ServerGameVersion"
     BACKGROUND_COLOR = "BackgroundColor"
     ARROW_BOLT_TIPS = "ArrowBoltTips"
 
@@ -1352,12 +1972,15 @@ class Function(Enum):
     ACT4_WAYPOINT_7 = "Act4Waypoint7"
     ACT4_WAYPOINT_8 = "Act4Waypoint8"
     ACT4_WAYPOINT_9 = "Act4Waypoint9"
+    SHOW_ITEMS_SWITCH = "ShowItemsSwitch"
+    SHOW_ITEMS_SETTING = "ShowItemsSetting"
+    WEAPON_SWAP_SWITCH = "WeaponSwapSwitch"
+    WEAPON_SWAP_SETTING = "WeaponSwapSetting"
 
-    GAME_SETTING = "GameSetting"
-    GAME_SETTING2 = "GameSetting2"
     CONTROLS_SETTING = "ControlsSetting"
     ESC_SETTING = "EscSetting"
     MINI_CUBE = "MiniCube"
+    MINI_BUTTONS = "MiniButtons"
     PORTAL_SKIN = "ProtalSkin"
     HEALTH_MANA_FORMAT = "HealthManaFormat"
     DISABLE_EFFECTS = "DisableEffects"
@@ -1367,7 +1990,6 @@ class Function(Enum):
     UPSTAIRS_POINTER = "UpstairsPointer"
     DOWNSTAIRS_POINTER = "DownstairsPointer"
     NEXTAREA_POINTER = "NextareaPointer"
-    SHRINE_POINTER = "ShrinePointer"
     COMMON_SETTING = "CommonSetting"
     ARROW = "Arrow"
     TELEPORT_SKIN = "TeleportSkin"
@@ -1379,10 +2001,9 @@ class Function(Enum):
     ASN_SETTING = "AssassinSetting"
     WAR_SETTING = "WarlockSetting"
     CAIN_SETTING = "CainSetting"
+    RES_PANEL = "ResPanel"
     SKILL_OFF_SOUNDS = "SkillOffSounds"
-    MERCENARY_LOCATION = "MercenaryLocation"
-    MERCENARY_100 = "Mercenary100"
-    MONSTER_SETTING = "MonsterSetting"
+    MERCENARY_SETTING = "MercenarySetting"
     MONSTER_LIGHT = "MonsterLight"
     MONSTER_HEALTH = "MonsterHealth"
     MONSTER_MISSILE = "MonsterMissile"
@@ -1402,16 +2023,59 @@ class Function(Enum):
     SKILL_LOGO = "SkillLogo"
     ITEM_RUNE_SETTING1 = "ItemRuneSetting1"
     ITEM_RUNE_SETTING2 = "ItemRuneSetting2"
+    RUNE_COLOR = "RuneColor"
     ITEM_NAME_STAR = "ItemNameStar"
     ITEM_FILTER = "ItemFilter"
 
     # Switch 
+    ENV_A3_TRAVINCAL_BLOCK = "EnvTravincalBlock"
+    ENV_A4_FORT_BLOCK = "EnvFortBlock"
+    ENV_A4_LAVA_BLOCK = "EnvLavaBlock"
+    ENV_A4_GATE_BLOCK = "EnvGateBlock"
+    ENV_ANIMATION_BLOCK = "EnvAnimationBlock"
+    ENV_ELEMENT_HIDE = "EnvElementHide"
+    ENV_TOWER_CELLAR_ADD_POINTER = "EnvTowerCellarAddPointer"
+    ENV_TOMB_ADD_POINTER = "EnvTombAddPointer"
+    ENV_HATE_DURANCE_ADD_POINTER = "EnvHateDuranceAddPointer"
+    ENV_WORLD_STONE_ADD_POINTER = "EnvWorldStoneAddPointer"
+    ENV_WEATHER_EVENT_TERROR_ZONE = "EnvWeatherEventTerrorZone"
+    ENV_VIS_BRIGHTEN = "EnvVisBrighten"
+
+    EXCEL_LEVELS_MONSTER_DRAW = "ExcelLevelsMonsterDraw"
+    EXCEL_MONSTATS_AUTOMAP = "ExcelMonstatsAutomap"
+    EXCEL_STATES_REMOVE_BODY = "ExcelStatesRemoveBody"
+
+    ITEMS_MODEL_HIDE_HELMET = "ItemsModelHideHelmet"
+
+    LAYOUTS_CHARACTER_SELECT_EXTRA = "LayoutsCharacterSelectExtra"
+    LAYOUTS_CHARACTER_STATS_EXTRA = "LayoutsCharacterStatsExtra"
+    LAYOUTS_CONTEXTMENU_ZOOMIN = "LayoutsContextmenuZoomin"
+    LAYOUTS_HIRELING_INVENTORY_EXTRA = "LayoutsHirelingInventoryExtra"
+    LAYOUTS_HOSTILITY_SCALE_UP = "LayoutsHostilityScaleUp"
+    LAYOUTS_INVENTORY_ADD_CUBE = "LayoutsInventoryAddCube"
+    LAYOUTS_INVENTORY_EXTRA = "LayoutsInventoryExtra"
+    LAYOUTS_MAINMENU_QUICKGAME = "LayoutsMainMenuQuickgame"
+    LAYOUTS_MAINMENU_EXTRA = "LayoutsMainmenuExtra"
+    LAYOUTS_PANEL_BORDER_HIDE = "LayoutsPanelBorderHide"
+    LAYOUTS_PARTY_INFO_EXTRA = "LayoutsPartyInfoExtra"
+    LAYOUTS_PAUSE_ADD_HELL = "LayoutsPauseAddHell"
+    LAYOUTS_VENDOR_EXTRA = "LayoutsVendorExtra"
+    
     LOCAL_DATE_FORMAT_TIMESTAMP = "LocalDateFormatTimestamp"
     LOCAL_DIABLO_CLONE_ADD_PROGRESS = "LocalDiabloCloneAddProgress"
-    LAYOUTS_INVENTORY_ADD_CUBE = "LayoutsInventoryAddCube"
-    LAYOUTS_BANK_CONFIRM_GOLD = "LayoutsBankConfirmGold"
-    MONSTER_HERALD_ADD_LEVEL = "MonsterHeraldAddLevel"
+    LOCAL_HERALD_ADD_LEVEL = "LocalHeraldAddLevel"
+    
+    OBJECTS_CHEST_ADD_FLAME = "ObjectsChestAddFlame"
     OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT = "ObjectsIceCaveEvilUrnAddLight"
+
+    SHRINE_EXPERIENCE_EXTRA = "ShrineExperienceExtra"
+    SHRINE_GEM_EXTRA = "ShrineGemExtra"
+    
+    SPRITE_CUBE_TRANSPARENT = "SpriteCubeTransparent"
+
+    TEXTURES_CORNER_SHADOW = "TexturesCornerShadow"
+
+    VFX_MONSTER_DANGER = "VfxMonsterDanger"
 
 
 class Language(Enum):
@@ -1422,6 +2086,7 @@ class Language(Enum):
     SGTW = "sgTW"
     ENUS = "enUS"
 
+
 grade_dict = {
     "Normal": "¹",
     "Exceptional": "²",
@@ -1431,6 +2096,7 @@ grade_dict = {
     "擴": "²",
     "精": "³",
 }
+
 
 class Operation(Enum):
     RESOTRE = 0
@@ -1448,22 +2114,15 @@ class Methods(Enum):
     MODIFY_ITEMS_ASSET_MEPHISTO_KEY = auto()
     """修改 items.json 使用素材火炬钥匙皮肤"""
 
+    MODIFY_HIRE_EXCEL_MONPET = auto()
+    """修改 佣兵Excel参数(monpet.txt)"""
 
-class DefaultValue(Enum):
-    HUD_PANEL_BUTTONS = {
-        "anchor": {"x": 0.7, "y": 1 },
-        "rect": { "x": 0, "y": -450}
-    }
+    MODIFY_HIRE_EXCEL_MONSTATS = auto()
+    """修改 佣兵Excel参数(monstats.txt)"""
 
+    MODIFY_MINI_BUTTONS_FIELDS = auto()
+    """修改 迷你按钮栏"""
 
-class JcyExt(Enum):
-    QUICK_GAME = "JcyModQuickGame"
-    TOGGLE_MINI_STASH = "JcyToggleMiniStash"
-    TOGGLE_MINI_CUBE = "JcyToggleMiniCube"
-    TOGGLE_MINI_BAR = "JcyToggleMiniBar"
-    TOGGLE_FRIENDS_LIST = "JcyToggleFriendsList"
-    GAME_SETTING = "JcyGameSetting"
-    REMAKE_HELL_GAME = "JcyRemakeHellGame"
 
 # 导出所有需要的符号
 __all__ = [
@@ -1472,8 +2131,6 @@ __all__ = [
     'grade_dict',
     'Operation',
     'Methods',
-    'DefaultValue',
-    'JcyExt',
     'MUTEX_NAME',
     'ERROR_ALREADY_EXISTS',
     'WM_SHOW_WINDOW',
@@ -1481,6 +2138,7 @@ __all__ = [
     'APP_NAME',
     'APP_VERSION',
     'APP_FULL_NAME',
+    'D2R_DATA_VERSION_URL',
     'APP_DATE',
     'APP_SIZE',
     'ASSET_PATH',
@@ -1493,12 +2151,15 @@ __all__ = [
     'ARRAY',
     'SELECT',
     'LOCATION',
+    'WINDOWS',
     'SEPARATOR',
     'REGION_DOMAIN_MAP',
     'REGION_NAME_MAP',
     'UE01A',
     'SWITCH_ON',
     'SWITCH_OFF',
+    'WAYPOINT_DICT',
+    'WORD_COLOR',
     'TERROR_ZONE_API',
     'ITEM_BASE',
     'ITEM_MISC',
@@ -1506,6 +2167,8 @@ __all__ = [
     'MAGIC_AFFIXS',
     'MAGIC_AFFIXS_COLOR',
     'SKILL_LOGO',
+    'MONSTATS_CONFIG',
+    'MONSTER_BLACKLIST',
     'Assets',
     'METHOD',
     'PARAMS',

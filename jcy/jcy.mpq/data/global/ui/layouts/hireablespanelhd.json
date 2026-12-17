@@ -16,12 +16,14 @@
             "x": 210,
             "y": -206
         },
-        "nextIconOffsetSecondSet": "$SecondSetIconOffset",
+        "nextIconOffsetSecondSet": {
+            "x": 125
+        },
         "tooltipOffset": {
             "x": 160,
             "y": 115
         },
-        "baseTransparency": 1,
+        "baseTransparency": 1.0,
         "mercenaryIconTooltipMouseoverDelay": 30000,
         "allyPlayerFontColor": "$FontColorGold",
         "allyNPCFontColor": "$FontColorVeryLightGray"
@@ -40,10 +42,10 @@
                             "y": 0.98
                         },
                         "style": {
-                            "fontFace": "Formal",
+                            "fontFace": "BlizzardGlobal",
                             "fontColor": "$FontColorGold",
                             "pointSize": "$SmallFontSize",
-                            "spacing": "$MinimumSpacing",
+                            "spacing": "$ReducedSpacing",
                             "alignment": {
                                 "h": "left"
                             }
@@ -69,9 +71,9 @@
                     "name": "Health",
                     "fields": {
                         "rect": {
-                            "y": -22,
+                            "y": -19,
                             "width": 120,
-                            "height": 20
+                            "height": 18
                         },
                         "transparency": 0.95,
                         "backgroundTransparency": 0.95

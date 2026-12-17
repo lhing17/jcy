@@ -126,7 +126,8 @@
                 {
                     "type": "SkeletonDefinitionComponent",
                     "name": "component_skeleton",
-                    "filename": "data/hd/character/enemy/maggotqueen1/skeleton/maggotqueen1.skeleton"
+                    "filename": "data/hd/character/enemy/maggotqueen1/skeleton/maggotqueen1.skeleton",
+                    "enableWeaponAttachInertialization": false
                 },
                 {
                     "type": "VariantDefinitionComponent",
@@ -275,7 +276,7 @@
         {
             "type": "Entity",
             "name": "jcy_entity_pointer",
-            "id": 586091852,
+            "id": 7467890032,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",

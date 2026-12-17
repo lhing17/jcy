@@ -54,9 +54,8 @@ def readme(notebook):
         4: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=2#pid218058724",
         5: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=3#pid218078002",
         6: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=2#pid218060554",
-        7: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=3#pid218063063",
-        8: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=2#pid218062137",
-        9: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=5#pid218155737",        
+        7: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=2#pid218062137",
+        8: "https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207&page=5#pid218155737",        
     }
     url = read_map.get(notebook.index("current"), default)
     open_browser(url)
@@ -132,11 +131,6 @@ class FeatureView:
         self.add_tab(rune_tab, "道具提醒")
         self.feature_vars[Function.ITEM_NOTIFICATION.value] = rune_tab
 
-        # --- 魔法装备染色 ---
-        magic_tab = MagicAffixUnifiedTable(notebook, MAGIC_AFFIXS, jcy_config.SETTINGS.get(Function.MAGIC_ITEM.value, {}))
-        self.add_tab(magic_tab, "蓝装染色")
-        self.feature_vars[Function.MAGIC_ITEM.value] = magic_tab
-
         # --- 素材管理 ---
         asset_tab = AssetManagerUI(notebook, self.controller)
         self.add_tab(asset_tab, "素材管理")
@@ -161,12 +155,20 @@ class FeatureView:
             tk.Label(donate_tab, text="无法加载二维码图片").pack()
 
         disclaimer_text = """
-            本Mod为Diablo爱好者制作，请您酌情考虑使用。如果您使用后导致账号被Ban，本人概不负责！如果您很介意这一点，建议您不要使用！
-            本Mod完全免费使用。添加收款码仅为接受用户自愿打赏，不会为任何打赏提供额外功能或优先服务，所有功能对所有用户公开且无条件。
-            如果您是相关权利方并认为本项目中的内容侵犯了您的权益，请联系我们，我们将在第一时间内进行删除或调整。
-            Email: CMCC_1020@163.com
-            感谢支持!
-        """.strip()
+            本Mod为Diablo爱好者制作，请您酌情考虑使用。如果您使用后导致账号被Ban，本人概不负责！
+
+本Mod完全免费使用。添加收款码仅为接受用户自愿打赏，所有功能对所有用户公开且无条件。
+
+如果您是相关权利方并认为本项目中的内容侵犯了您的权益，请联系我们，我们将在第一时间内进行删除或调整。
+
+感谢支持!
+
+QQ群: 808507013
+凯恩之角: https://bbs.d.163.com/forum.php?mod=viewthread&tid=175119207
+巴哈姆特: https://forum.gamer.com.tw/C.php?bsn=742&snA=510120
+Github: https://github.com/jcymeow/jcy
+Email: CMCC_1020@163.com
+""".strip()
 
         text_box = scrolledtext.ScrolledText(donate_tab, wrap='word', height=15)
         text_box.insert('1.0', disclaimer_text)
@@ -322,7 +324,7 @@ class FeatureView:
                     self.feature_vars[fid] = feature  # 如果你要后面取值
 
                 elif ARRAY == type:
-                    feature = LabeledIntArray(
+                    feature = LabeledNumericArray(
                         master=tab,
                         feature_id=fid,
                         text=child.get("text"),
@@ -330,7 +332,8 @@ class FeatureView:
                         labels=child.get("labels"),
                         default_values=child.get("values"),
                         min_value=child.get("min"),
-                        max_value=child.get("max")
+                        max_value=child.get("max"),
+                        max_per_row=child.get("cols")
                     )
                     # 如果当前行剩余列不足，换行
                     if current_col + colspan > total_columns:
@@ -374,6 +377,22 @@ class FeatureView:
                             sticky="ew", padx=10, pady=5)
                     current_col += colspan
                     self.feature_vars[fid] = feature
+
+                elif WINDOWS == child["type"]:
+                    feature = LabeledWindowButton(
+                        tab,
+                        feature_id=fid,
+                        data=child,
+                        controller=self.controller
+                    )
+                    # 自动换行逻辑
+                    if current_col + colspan > total_columns:
+                        current_row += 1
+                        current_col = 0
+                    feature.grid(row=current_row, column=current_col, columnspan=colspan,
+                            sticky="ew", padx=10, pady=5)
+                    current_col += colspan
+                    # self.feature_vars[fid] = feature
 
                 elif SEPARATOR == type:
                     current_row += 1  
@@ -782,7 +801,7 @@ class LabeledEntry(ttk.LabelFrame):
         self.var.set(value)
 
 
-class LabeledIntArray(ttk.LabelFrame):
+class LabeledNumericArray(ttk.LabelFrame):
     def __init__(self,
                  master,
                  feature_id,
@@ -796,16 +815,18 @@ class LabeledIntArray(ttk.LabelFrame):
                  max_per_row=3,
                  **kwargs):
 
-        super().__init__(master, text=f"{text}: {min_value}-{max_value}", **kwargs)
+        # 如果有最大最小值限制，显示在标题上
+        text = f"{text}: {min_value}-{max_value}" if min_value is not None and max_value is not None else f"{text}"
+        super().__init__(master, text=text, **kwargs)
 
         self.feature_id = feature_id
         self.length = length
         self.min = min_value
         self.max = max_value
-        self.max_per_row = max_per_row
+        self.max_per_row = max_per_row if max_per_row is not None else 3
 
         # -------------------------
-        # 数据兜底
+        # 数据结构兜底与清洗
         # -------------------------
         if labels is None:
             labels = [f"[{i}]" for i in range(length)]
@@ -827,7 +848,7 @@ class LabeledIntArray(ttk.LabelFrame):
             default_values += [0] * (length - len(default_values))
 
         # -------------------------
-        # UI容器
+        # UI 容器与构建
         # -------------------------
         container = ttk.Frame(self)
         container.pack(fill=tk.X, padx=10, pady=5)
@@ -835,17 +856,14 @@ class LabeledIntArray(ttk.LabelFrame):
         self.vars = []
         self.entries = []
 
-        # -------------------------
-        # 创建 UI
-        # -------------------------
         for i in range(length):
-
-            row = i // max_per_row
-            col = i % max_per_row
+            row = i // self.max_per_row
+            col = i % self.max_per_row
 
             item_frame = ttk.Frame(container)
             item_frame.grid(row=row, column=col, padx=12, pady=5, sticky="w")
 
+            # 核心：初始化时，怎么传进来的值，就原封不动变成字符串显示
             var = tk.StringVar(value=str(default_values[i]))
 
             lbl = ttk.Label(item_frame, text=labels[i] + ":")
@@ -858,28 +876,27 @@ class LabeledIntArray(ttk.LabelFrame):
             self.entries.append(entry)
 
     # -------------------------
-    # 获取数据（纯读取，不修正UI）
+    # 获取数据：原封不动吐出纯字符串
     # -------------------------
     def get(self):
-        result = []
-
-        for var in self.vars:
-            try:
-                result.append(int(var.get()))
-            except ValueError:
-                result.append(0)
-
-        return result
+        return [var.get().strip() for var in self.vars]
 
     # -------------------------
-    # 设置数据（纯写UI）
+    # 设置数据：原封不动塞入，不做任何取余或洗白
     # -------------------------
     def set(self, values):
         if values is None:
-            values = [0] * self.length
+            return
+            
+        if not isinstance(values, (list, tuple)):
+            values = [values]
+        else:
+            values = list(values)
 
         for i in range(self.length):
-            self.vars[i].set(str(values[i]))
+            if i < len(values):
+                # 无论外部给的是数字还是字符串，原汁原味显示
+                self.vars[i].set(str(values[i]).strip())
 
 
 class LabeledCoordinate(ttk.LabelFrame):
@@ -962,6 +979,91 @@ class LabeledSelect(ttk.LabelFrame):
     def set(self, key):
         if key in self.key_to_label:
             self.combo.set(self.key_to_label[key])
+
+    @property
+    def text(self):
+        return self.cget("text")
+
+
+class LabeledWindowButton(ttk.LabelFrame):
+    """带弹窗配置入口的控件。"""
+
+    def __init__(self, master, feature_id, data, controller=None, **kwargs):
+        super().__init__(master, text=data["text"], **kwargs)
+
+        self.feature_id = feature_id
+        self.controller = controller
+
+        params = data.get("params", {})
+        self.window_name = params["name"]
+        self.view_class = params["view"]
+        self.window = None
+
+        self.button = ttk.Button(
+            self,
+            text=self.window_name,
+            command=self.open_window
+        )
+        self.button.grid(row=0, column=0, sticky="ew", padx=5, pady=5)
+
+        self.columnconfigure(0, weight=1)
+
+    def open_window(self):
+        """打开模态配置窗口。"""
+        if self.window is not None and self.window.winfo_exists():
+            self.window.deiconify()
+            self.window.lift()
+            self.window.focus_force()
+            return
+
+        master = self.winfo_toplevel()
+
+        self.window = tk.Toplevel(master)
+        self.window.title(self.window_name)
+        self.window.geometry(f"{APP_SIZE['width']}x{APP_SIZE['height']}")
+
+        # 等待主窗口布局完成，获取准确坐标
+        master.update_idletasks()
+
+        x = master.winfo_rootx() + 40
+        y = master.winfo_rooty() + 40
+        self.window.geometry(f"{APP_SIZE['width']}x{APP_SIZE['height']}+{x}+{y}")
+
+        # 设置为主窗口的子窗口，并锁定主窗口交互
+        self.window.transient(master)
+
+        try:
+            self.view = self.view_class(self.window, controller=self.controller)
+            self.view.pack(fill="both", expand=True)
+
+            self.window.protocol(
+                "WM_DELETE_WINDOW",
+                self.close_window,
+            )
+
+            # 等待内容完成布局后再显示模态窗口
+            self.window.update_idletasks()
+            self.window.grab_set()
+            self.window.focus_force()
+
+        except Exception:
+            self.window.destroy()
+            self.window = None
+            self.view = None
+            raise
+
+    def close_window(self):
+        """关闭配置窗口。"""
+        if self.window is not None and self.window.winfo_exists():
+            try:
+                self.window.grab_release()
+            except tk.TclError:
+                pass
+
+            self.window.destroy()
+
+        self.window = None
+        self.view = None
 
     @property
     def text(self):
@@ -1084,66 +1186,134 @@ class ItemNotificationTable(tk.Frame):
 
 
 class MagicAffixUnifiedTable(tk.Frame):
-    """
-    统一显示魔法词缀（前缀/后缀）表格
-    key 带 PREFIX_/SUFFIX_ 行号，后台可以区分
-    """
+    """统一显示魔法词缀（前缀/后缀）表格。"""
+
     COLUMNS = ["名稱", "效果", "備註", "勾選"]
 
-    def __init__(self, master, data_dict, settings_dict=None, **kwargs):
-        """
-        :param master: 父控件
-        :param data_dict: {key: {"Name":..., "NameStr":..., "effect":..., "remark":...}, ...}
-        :param settings_dict: {key: bool, ...} 初始化勾选状态
-        """
-        # ---- 自定义参数先保存 ----
-        self.data_dict = data_dict
-        self.settings_dict = settings_dict or {}
-        self.vars = {}  # key -> BooleanVar
+    def __init__(self, master, controller, **kwargs):
+        super().__init__(master, **kwargs)
 
-        # ---- 只把 tkinter 支持的 kwargs 传给 Frame ----
-        tk.Frame.__init__(self, master, **kwargs)
+        # 数据和设置直接在类内获取
+        self.controller = controller
+        self.data_dict = MAGIC_AFFIXS
+        self.settings_dict = jcy_config.SETTINGS.get(Function.MAGIC_ITEM.value, {})
+        self.vars = {}
 
+        # 表格区域
+        self.table_frame = tk.Frame(self)
+        self.table_frame.pack(fill="both", expand=True)
+
+        self._create_table()
+
+        # 底部按钮区域
+        self.button_frame = ttk.Frame(self)
+        self.button_frame.pack(fill="x", padx=10, pady=8)
+
+        ttk.Button(
+            self.button_frame,
+            text="保存设置",
+            command=self.save_and_close,
+        ).pack(side="right")
+
+    def _create_table(self):
+        """创建表格"""
         # ---------- Canvas + 滚动条 ----------
-        self.canvas = tk.Canvas(self, highlightthickness=0)
-        self.vbar = tk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.canvas = tk.Canvas(self.table_frame, highlightthickness=0)
+        self.vbar = tk.Scrollbar(
+            self.table_frame,
+            orient="vertical",
+            command=self.canvas.yview,
+        )
         self.canvas.configure(yscrollcommand=self.vbar.set)
+
         self.vbar.pack(side="right", fill="y")
         self.canvas.pack(side="left", fill="both", expand=True)
 
         self._tbl = tk.Frame(self.canvas)
-        tbl_window = self.canvas.create_window((0, 0), window=self._tbl, anchor="nw")
-        self._tbl.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(tbl_window, width=e.width))
+        tbl_window = self.canvas.create_window(
+            (0, 0),
+            window=self._tbl,
+            anchor="nw",
+        )
+
+        self._tbl.bind(
+            "<Configure>",
+            lambda e: self.canvas.configure(
+                scrollregion=self.canvas.bbox("all")
+            ),
+        )
+        self.canvas.bind(
+            "<Configure>",
+            lambda e: self.canvas.itemconfigure(
+                tbl_window,
+                width=e.width,
+            ),
+        )
 
         # ---------- 表头 ----------
         header_font = font.Font(weight="bold", size=10)
+
         for j, col in enumerate(self.COLUMNS):
-            tk.Label(self._tbl, text=col, font=header_font,
-                     borderwidth=1, relief="solid", bg="#d9d9d9",
-                     anchor="center").grid(row=0, column=j, sticky="nsew", ipadx=4, ipady=6)
+            tk.Label(
+                self._tbl,
+                text=col,
+                font=header_font,
+                borderwidth=1,
+                relief="solid",
+                bg="#d9d9d9",
+                anchor="center",
+            ).grid(
+                row=0,
+                column=j,
+                sticky="nsew",
+                ipadx=4,
+                ipady=6,
+            )
+
         self._tbl.grid_rowconfigure(0, minsize=30)
 
         # ---------- 构建数据行 ----------
-        for i, (key, info) in enumerate(data_dict.items()):
-            # 名称
-            tk.Label(self._tbl, text=info["NameStr"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=0, sticky="nsew")
-            # 效果
-            tk.Label(self._tbl, text=info["effect"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=1, sticky="nsew")
-            # 备注
-            tk.Label(self._tbl, text=info["remark"], borderwidth=1, relief="solid", anchor="w")\
-                .grid(row=i+1, column=2, sticky="nsew")
-            # 勾选框
-            checked = self.settings_dict.get(key, False)
-            var = tk.BooleanVar(value=checked)
+        for i, (key, info) in enumerate(self.data_dict.items()):
+            tk.Label(
+                self._tbl,
+                text=info["NameStr"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=0, sticky="nsew")
 
-            cb_frame = tk.Frame(self._tbl, borderwidth=1, relief="solid")  # <-- 外框
-            cb_frame.grid(row=i+1, column=3, sticky="nsew")
+            tk.Label(
+                self._tbl,
+                text=info["effect"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=1, sticky="nsew")
 
-            cb = tk.Checkbutton(cb_frame, variable=var)
-            cb.pack(expand=True, fill="both")  # 让Checkbutton填满Frame
+            tk.Label(
+                self._tbl,
+                text=info["remark"],
+                borderwidth=1,
+                relief="solid",
+                anchor="w",
+            ).grid(row=i + 1, column=2, sticky="nsew")
+
+            var = tk.BooleanVar(
+                master=self,
+                value=self.settings_dict.get(key, False),
+            )
+
+            cb_frame = tk.Frame(
+                self._tbl,
+                borderwidth=1,
+                relief="solid",
+            )
+            cb_frame.grid(row=i + 1, column=3, sticky="nsew")
+
+            tk.Checkbutton(
+                cb_frame,
+                variable=var,
+            ).pack(expand=True, fill="both")
 
             self.vars[key] = var
 
@@ -1151,25 +1321,39 @@ class MagicAffixUnifiedTable(tk.Frame):
         for c in range(4):
             self._tbl.grid_columnconfigure(c, weight=1)
 
-        # 启用鼠标滚轮滚动
         self._enable_mousewheel_scroll()
 
-    # ---------- 外部接口 ----------
     def get(self):
-        """
-        返回当前勾选状态
-        :return: {key: bool, ...}
-        """
-        return {k: v.get() for k, v in self.vars.items()}
+        """返回当前勾选状态。"""
+        return {key: var.get() for key, var in self.vars.items()}
 
     def set(self, cfg):
-        """
-        应用外部配置到 UI
-        :param cfg: {key: bool, ...}
-        """
-        for k, val in cfg.items():
-            if k in self.vars:
-                self.vars[k].set(val)
+        """应用外部配置。"""
+        for key, value in cfg.items():
+            if key in self.vars:
+                self.vars[key].set(value)
+
+    def save_and_close(self):
+        """保存设置，确认成功后关闭弹窗。"""
+        cfg = self.get()
+
+        try:
+            self._save_settings(cfg)
+        except Exception as exc:
+            messagebox.showerror(
+                "保存失败",
+                f"保存设置时发生错误：\n{exc}",
+                parent=self.winfo_toplevel(),
+            )
+            return
+
+        messagebox.showinfo(
+            "保存成功",
+            "设置已保存。",
+            parent=self.winfo_toplevel(),
+        )
+
+        self.winfo_toplevel().destroy()
 
     # ---------- 鼠标滚轮 ----------
     def _enable_mousewheel_scroll(self):
@@ -1178,6 +1362,15 @@ class MagicAffixUnifiedTable(tk.Frame):
             return "break"
         self.canvas.bind("<Enter>", lambda e: self.canvas.bind_all("<MouseWheel>", _on_mousewheel))
         self.canvas.bind("<Leave>", lambda e: self.canvas.unbind_all("<MouseWheel>"))
+
+    def _save_settings(self, cfg):
+        """独立保存配置。"""
+        # save settings
+        jcy_config.SETTINGS[Function.MAGIC_ITEM.value] = cfg
+        self.controller.feature_state_manager.save_settings(jcy_config.SETTINGS)
+        self.controller.feature_state_manager.load_settings()
+        # modify txt
+        self.controller.file_operations.modify_magic_affixs(cfg)
 
 
 class D2RLauncherApp(tk.Frame):
@@ -1600,251 +1793,6 @@ class D2RLauncherApp(tk.Frame):
             return token  # 可能是明文
 
 
-class AssetSelectionDialog(tk.Toplevel):
-    """素材选择弹窗：取消了下拉框筛选，专注于展示和操作传入的 target_type 素材"""
-    def __init__(self, master, target_type, controller, asset_dir_var, main_ui):
-        super().__init__(master)
-        self.title("选择素材")
-        self.minsize(500, 400)
-        
-        self.controller = controller
-        self.target_type = target_type       # 目标素材类型编码 (如 "avatar")
-        self.asset_dir = asset_dir_var       # 共享主界面的 StringVar 路径
-        self.main_ui = main_ui               # 持有主界面引用，用于实时同步更新
-        
-        self._external_assets = ASSETS
-        self._types = ASSET_TYPE
-        self.asset_blocks = []
-        
-        # 根据传入的 target_type 找到对应的中文名称
-        self.type_zh = "未知类型"
-        for t in self._types:
-            if t.get("type") == self.target_type:
-                self.type_zh = t.get("zhCN")
-                break
-
-        # ---- 问题 2：计算弹窗相对于主界面的坐标偏移 (+40) ----
-        self.update_idletasks()  # 确保主窗口尺寸/坐标已更新
-        try:
-            # 获取主界面顶层窗口的坐标和大小
-            master_x = master.winfo_toplevel().winfo_x()
-            master_y = master.winfo_toplevel().winfo_y()
-            dialog_x = master_x + 40
-            dialog_y = master_y + 40
-            self.geometry(f"650x600+{dialog_x}+{dialog_y}")
-        except Exception:
-            self.geometry("650x600")
-
-        self._build_ui()
-        
-        # 模态弹窗设置
-        self.transient(master)
-        self.grab_set()
-        
-        # 初始过滤布局与刷新
-        self.refresh_status(update_layout=True)
-
-    def _build_ui(self):
-        # ---- 素材类型顶部栏 ----
-        filter_frame = tk.Frame(self)
-        filter_frame.pack(fill="x", pady=8, padx=10)
-        
-        # 问题 3：去除了下拉框，改为静态 Label 提示
-        tk.Label(filter_frame, text="素材类型：", font=("Microsoft YaHei", 10, "bold")).pack(side="left", padx=(4, 2))
-        tk.Label(filter_frame, text=self.type_zh, font=("Microsoft YaHei", 10), fg="#333333").pack(side="left", padx=4)
-
-        self.type_count_label = tk.Label(filter_frame, text="数量：0", fg="#666666")
-        self.type_count_label.pack(side="left", padx=20)
-
-        ttk.Separator(self, orient="horizontal").pack(fill="x", pady=4)
-
-        # ---- 滚动画布区域 ----
-        wrapper = tk.Frame(self)
-        wrapper.pack(fill="both", expand=True, padx=4, pady=4)
-
-        self.canvas = tk.Canvas(wrapper, highlightthickness=0)
-        self.canvas.pack(side="left", fill="both", expand=True)
-
-        scrollbar = ttk.Scrollbar(wrapper, orient="vertical", command=self.canvas.yview)
-        scrollbar.pack(side="right", fill="y")
-        self.canvas.configure(yscrollcommand=scrollbar.set)
-
-        self._tbl = tk.Frame(self.canvas)
-        self._canvas_window = self.canvas.create_window((0, 0), window=self._tbl, anchor="nw")
-
-        self._tbl.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self._canvas_window, width=e.width))
-        self._tbl.grid_columnconfigure(0, weight=1)
-
-        # 鼠标滚轮绑定
-        def _on_mousewheel(event):
-            delta = int(event.delta / 120)
-            self.canvas.yview_scroll(-delta, "units")
-
-        self.canvas.bind("<Enter>", lambda e: self.canvas.bind_all("<MouseWheel>", _on_mousewheel))
-        self.canvas.bind("<Leave>", lambda e: self.canvas.unbind_all("<MouseWheel>"))
-
-        self._render_asset_blocks()
-
-    def _render_asset_blocks(self):
-        for child in self._tbl.winfo_children():
-            child.destroy()
-        self.asset_blocks.clear()
-
-        for i, asset in enumerate(self._external_assets):
-            frame = self._create_asset_block(asset)
-            frame.grid(row=i, column=0, padx=8, pady=6, sticky="nwes")
-            self.asset_blocks.append((asset, frame))
-
-    def _create_asset_block(self, asset):
-        title = asset.get('name') or '<unnamed>'
-        frame = tk.LabelFrame(self._tbl, text=f"  {title}  ", padx=10, pady=6)
-
-        tk.Label(frame, text=f"描述：{asset.get('description','')}", anchor='w', justify='left').pack(fill='x')
-        size_text = human_size(asset.get('size', 0)) if asset.get('size') else '未知'
-        tk.Label(frame, text=f"容量：{size_text}  |  作者：{asset.get('author','未知')}  |  出处：{asset.get('source','未知')}", anchor='w').pack(fill='x')
-
-        pb = ttk.Progressbar(frame, orient="horizontal", mode="determinate")
-        pb.pack(fill='x', pady=(4, 6))
-        frame.progress = pb
-
-        btn_frame = tk.Frame(frame)
-        btn_frame.pack(fill='x')
-
-        b_preview = tk.Button(btn_frame, text="预览", command=lambda url=asset.get('image'): self._preview(url))
-        b_download = tk.Button(btn_frame, text="下载", command=lambda a=asset, p=pb: self._download_asset_thread(a, p))
-        b_apply = tk.Button(btn_frame, text="应用", command=lambda a=asset: self._apply_asset(a))
-        b_remove = tk.Button(btn_frame, text="移除", command=lambda a=asset: self._remove_asset(a))
-        b_delete = tk.Button(btn_frame, text="删除", command=lambda a=asset: self._delete_asset(a))
-
-        for b in (b_preview, b_download, b_apply, b_remove, b_delete):
-            b.pack(side='left', padx=4, ipadx=4)
-
-        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'remove': b_remove, 'delete': b_delete}
-        return frame
-
-    def refresh_status(self, update_layout=True):
-        applied_assets = {
-            v for v in jcy_config.ASSET_CONFIG.values()
-            if isinstance(v, int) and v > 0
-        }
-        row = 0
-
-        if update_layout:
-            count = sum(1 for a in self._external_assets if a.get("type") == self.target_type)
-            self.type_count_label.config(text=f"数量：{count}")
-
-        for asset, frame in self.asset_blocks:
-            try:
-                asset_id = asset["id"]
-                if update_layout:
-                    if asset.get('type') != self.target_type:
-                        frame.grid_forget()
-                    else:
-                        frame.grid(row=row, column=0, padx=8, pady=6, sticky='nwes')
-                        row += 1
-
-                # 按钮状态控制
-                asset_applied = asset_id in applied_assets
-                asset_package_exist = jcy_config.ASSET_PACKAGE.get(asset_id, False)
-
-                frame.buttons['apply'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-                frame.buttons['remove'].config(state=tk.NORMAL if asset_applied else tk.DISABLED)
-                frame.buttons['delete'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-            except Exception as e:
-                print(f"dialog refresh error: {e}")
-
-        self.update_idletasks()
-        bbox = self.canvas.bbox("all")
-        if bbox:
-            self.canvas.configure(scrollregion=bbox)
-        if update_layout:
-            self.canvas.yview_moveto(0)
-
-    def _download_asset_thread(self, asset, progress):
-        threading.Thread(target=self._download_asset, args=(asset, progress), daemon=True).start()
-
-    def _download_asset(self, asset, progress):
-        asset_dir = self.asset_dir.get().strip()
-        if not asset_dir:
-            self.after(0, lambda: messagebox.showerror('错误', '请先选择素材目录！'))
-            return
-        os.makedirs(asset_dir, exist_ok=True)
-        zip_path = os.path.join(asset_dir, asset.get('file', ''))
-        try:
-            self.after(0, lambda: progress.config(value=0))
-            resp = requests.get(asset.get('url'), stream=True, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
-            resp.raise_for_status()
-            total = int(resp.headers.get('content-length', 0))
-            downloaded = 0
-            last_percent = -1
-            with open(zip_path, 'wb') as f:
-                for chunk in resp.iter_content(8192):
-                    if chunk:
-                        f.write(chunk)
-                        downloaded += len(chunk)
-                        new_percent = int(downloaded / total * 100) if total else 0
-                        if new_percent != last_percent:
-                            last_percent = new_percent
-                            progress.after(0, lambda v=new_percent: progress.config(value=v))
-            if not check_file_md5(zip_path, asset.get('md5', '')):
-                try: os.remove(zip_path)
-                except: pass
-                raise Exception('MD5 校验失败')
-            jcy_config.ASSET_PACKAGE[asset["id"]] = True
-        except Exception as exc:
-            self.after(0, lambda e=exc: messagebox.showerror('下载失败', str(e)))
-        finally:
-            progress.after(0, lambda: progress.config(value=0))
-            # 问题 4：下载完成标记存在，通知弹窗刷新同时让主界面也刷新
-            self.after(0, lambda: (self.refresh_status(update_layout=False), self.main_ui.refresh_main_list()))
-
-    def _preview(self, url):
-        if not url: return messagebox.showerror('错误', '没有预览链接。')
-        import webbrowser
-        webbrowser.open(url)
-
-    def _apply_asset(self, asset):
-        try:
-            asset_type = asset.get("type")
-            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type)
-            if old_asset_id and old_asset_id != 0:
-                old_asset = ASSET_DICT.get(old_asset_id)
-                if old_asset:
-                    self.controller.file_operations.remove_asset(old_asset)
-            result = self.controller.file_operations.apply_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"应用失败：{e}")
-        finally: 
-            # 问题 4：素材应用后，立刻同步刷新子窗口和主界面列表
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
-
-    def _remove_asset(self, asset):
-        try:
-            result = self.controller.file_operations.remove_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"移除失败：{e}")
-        finally: 
-            # 问题 4：素材移除后，立刻同步刷新子窗口和主界面列表
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
-
-    def _delete_asset(self, asset):
-        zip_path = os.path.join(self.asset_dir.get().strip(), asset.get('file',''))
-        if os.path.exists(zip_path) and messagebox.askyesno('确认', f"确定要删除 {asset.get('file')} 吗？"):
-            try:
-                os.remove(zip_path)
-                jcy_config.ASSET_PACKAGE[asset["id"]] = False
-                messagebox.showinfo('完成', '素材包已删除。')
-            except Exception as e: messagebox.showerror('错误', f'删除失败：{e}')
-        # 问题 4：素材物理删除后，立刻同步刷新
-        self.refresh_status(update_layout=False)
-        self.main_ui.refresh_main_list()
-
-
 class AssetManagerUI(tk.Frame):
     """主界面：列表形式展示各个素材类型的配置状态，支持长列表纵向滚动条"""
     def __init__(self, master, controller=None, mod_root=None, assets=None, categories=None):
@@ -1949,17 +1897,50 @@ class AssetManagerUI(tk.Frame):
             lbl_asset = tk.Label(row_frame, text=full_name, anchor="w", bg=row_bg, padx=5, fg="#333333" if full_name else "#999999")
             lbl_asset.grid(row=0, column=1, sticky="w", pady=6)
 
-            # 3. 选择按钮
+            # 3. 操作按钮
+            btn_frame = tk.Frame(row_frame, bg=row_bg)
+            btn_frame.grid(row=0, column=2, pady=4, padx=4, sticky="e")
+
+            btn_remove = tk.Button(
+                btn_frame,
+                text="移除已选素材",
+                command=lambda t=type_id: self._remove_selected_asset(t),
+                state=tk.NORMAL if current_asset_id in ASSET_DICT else tk.DISABLED
+            )
+            btn_remove.pack(side="left", padx=3)
+
             btn_select = tk.Button(
-                row_frame, 
-                text="选择素材", 
+                btn_frame,
+                text="选择素材",
                 command=lambda t=type_id: self._open_selection_dialog(t)
             )
-            btn_select.grid(row=0, column=2, pady=4, padx=10, sticky="e")
+            btn_select.pack(side="left", padx=3)
 
             # 分割线
             sep = ttk.Separator(self.table_body, orient="horizontal")
             sep.grid(row=grid_row_idx + 1, column=0, columnspan=3, sticky="ew", pady=0)
+
+    def _remove_selected_asset(self, target_type):
+        """移除当前素材类型已应用的素材"""
+        asset_id = jcy_config.ASSET_CONFIG.get(target_type, 0)
+        if not asset_id:
+            return
+
+        asset = ASSET_DICT.get(asset_id)
+        if not asset:
+            return messagebox.showerror("错误", f"找不到素材包：{asset_id}")
+
+        try:
+            result = self.controller.file_operations.remove_asset(asset)
+            if result.get("ok"):
+                messagebox.showinfo("完成", result.get("message"))
+            else:
+                messagebox.showerror("错误", result.get("message"))
+        except Exception as e:
+            print(e)
+            messagebox.showerror("错误", f"移除失败：{e}")
+        finally:
+            self.refresh_main_list()
 
     def _open_selection_dialog(self, target_type):
         # 传递 self 作为 main_ui 参数以便弹窗执行操作时实时回写刷新
@@ -1993,8 +1974,9 @@ class AssetSelectionDialog(tk.Toplevel):
         self.asset_dir = asset_dir_var       
         self.main_ui = main_ui               
         
-        self._external_assets = ASSETS
-        self._types = ASSET_TYPE
+        # 与主界面共用同一份素材列表和类型配置
+        self._external_assets = main_ui._external_assets
+        self._types = main_ui._types
         self.asset_blocks = []
         
         self.type_zh = "未知类型"
@@ -2096,20 +2078,16 @@ class AssetSelectionDialog(tk.Toplevel):
         b_preview = tk.Button(btn_frame, text="预览", command=lambda url=asset.get('image'): self._preview(url))
         b_download = tk.Button(btn_frame, text="下载", command=lambda a=asset, p=pb: self._download_asset_thread(a, p))
         b_apply = tk.Button(btn_frame, text="应用", command=lambda a=asset: self._apply_asset(a))
-        b_remove = tk.Button(btn_frame, text="移除", command=lambda a=asset: self._remove_asset(a))
         b_delete = tk.Button(btn_frame, text="删除", command=lambda a=asset: self._delete_asset(a))
 
-        for b in (b_preview, b_download, b_apply, b_remove, b_delete):
+        for b in (b_preview, b_download, b_apply, b_delete):
             b.pack(side='left', padx=4, ipadx=4)
 
-        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'remove': b_remove, 'delete': b_delete}
+        frame.buttons = {'preview': b_preview, 'download': b_download, 'apply': b_apply, 'delete': b_delete}
         return frame
 
     def refresh_status(self, update_layout=True):
-        applied_assets = {
-            v for v in jcy_config.ASSET_CONFIG.values()
-            if isinstance(v, int) and v > 0
-        }
+        """刷新素材块的显示状态及按钮可用状态。"""
         row = 0
 
         if update_layout:
@@ -2120,18 +2098,15 @@ class AssetSelectionDialog(tk.Toplevel):
             try:
                 asset_id = asset["id"]
                 if update_layout:
-                    if asset.get('type') != self.target_type:
+                    if asset.get("type") != self.target_type:
                         frame.grid_forget()
                     else:
-                        frame.grid(row=row, column=0, padx=8, pady=6, sticky='nwes')
+                        frame.grid(row=row, column=0, padx=8, pady=6, sticky="nwes")
                         row += 1
 
-                asset_applied = asset_id in applied_assets
                 asset_package_exist = jcy_config.ASSET_PACKAGE.get(asset_id, False)
-
-                frame.buttons['apply'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
-                frame.buttons['remove'].config(state=tk.NORMAL if asset_applied else tk.DISABLED)
-                frame.buttons['delete'].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
+                frame.buttons["apply"].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
+                frame.buttons["delete"].config(state=tk.NORMAL if asset_package_exist else tk.DISABLED)
             except Exception as e:
                 print(f"dialog refresh error: {e}")
 
@@ -2148,18 +2123,28 @@ class AssetSelectionDialog(tk.Toplevel):
     def _download_asset(self, asset, progress):
         asset_dir = self.asset_dir.get().strip()
         if not asset_dir:
-            self.after(0, lambda: messagebox.showerror('错误', '请先选择素材目录！'))
+            self.after(0, lambda: messagebox.showerror("错误", "请先选择素材目录！"))
             return
-        os.makedirs(asset_dir, exist_ok=True)
-        zip_path = os.path.join(asset_dir, asset.get('file', ''))
+
         try:
+            os.makedirs(asset_dir, exist_ok=True)
+            zip_path = os.path.join(asset_dir, asset.get("file", ""))
+            if not asset.get("file"):
+                raise ValueError("素材包文件名为空")
+
             self.after(0, lambda: progress.config(value=0))
-            resp = requests.get(asset.get('url'), stream=True, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+            resp = requests.get(
+                asset.get("url"),
+                stream=True,
+                timeout=15,
+                headers={"User-Agent": "Mozilla/5.0"}
+            )
             resp.raise_for_status()
-            total = int(resp.headers.get('content-length', 0))
+            total = int(resp.headers.get("content-length", 0))
             downloaded = 0
             last_percent = -1
-            with open(zip_path, 'wb') as f:
+
+            with open(zip_path, "wb") as f:
                 for chunk in resp.iter_content(8192):
                     if chunk:
                         f.write(chunk)
@@ -2168,16 +2153,23 @@ class AssetSelectionDialog(tk.Toplevel):
                         if new_percent != last_percent:
                             last_percent = new_percent
                             progress.after(0, lambda v=new_percent: progress.config(value=v))
-            if not check_file_md5(zip_path, asset.get('md5', '')):
-                try: os.remove(zip_path)
-                except: pass
-                raise Exception('MD5 校验失败')
+
+            if not check_file_md5(zip_path, asset.get("md5", "")):
+                try:
+                    os.remove(zip_path)
+                except OSError:
+                    pass
+                raise Exception("MD5 校验失败")
+
             jcy_config.ASSET_PACKAGE[asset["id"]] = True
         except Exception as exc:
-            self.after(0, lambda e=exc: messagebox.showerror('下载失败', str(e)))
+            self.after(0, lambda e=exc: messagebox.showerror("下载失败", str(e)))
         finally:
             progress.after(0, lambda: progress.config(value=0))
-            self.after(0, lambda: (self.refresh_status(update_layout=False), self.main_ui.refresh_main_list()))
+            self.after(0, lambda: (
+                self.refresh_status(update_layout=False),
+                self.main_ui.refresh_main_list()
+            ))
 
     def _preview(self, url):
         if not url: return messagebox.showerror('错误', '没有预览链接。')
@@ -2185,28 +2177,34 @@ class AssetSelectionDialog(tk.Toplevel):
         webbrowser.open(url)
 
     def _apply_asset(self, asset):
+        """应用素材；若原素材移除失败，则停止应用新素材。"""
         try:
             asset_type = asset.get("type")
-            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type)
-            if old_asset_id and old_asset_id != 0:
-                old_asset = ASSET_DICT.get(old_asset_id)
-                if old_asset:
-                    self.controller.file_operations.remove_asset(old_asset)
-            result = self.controller.file_operations.apply_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"应用失败：{e}")
-        finally: 
-            self.refresh_status(update_layout=False)
-            self.main_ui.refresh_main_list()
+            if not asset_type or asset_type not in {t.get("type") for t in self._types}:
+                messagebox.showerror("错误", "素材类型无效")
+                return
 
-    def _remove_asset(self, asset):
-        try:
-            result = self.controller.file_operations.remove_asset(asset)
-            if result.get("ok"): messagebox.showinfo("完成", result.get("message"))
-            else: messagebox.showerror("错误", result.get("message"))
-        except Exception as e: messagebox.showerror("错误", f"移除失败：{e}")
-        finally: 
+            old_asset_id = jcy_config.ASSET_CONFIG.get(asset_type, 0)
+            if old_asset_id:
+                old_asset = ASSET_DICT.get(old_asset_id)
+                if not old_asset:
+                    messagebox.showerror("错误", f"找不到原素材包：{old_asset_id}")
+                    return
+
+                remove_result = self.controller.file_operations.remove_asset(old_asset)
+                if not remove_result.get("ok"):
+                    messagebox.showerror("错误", remove_result.get("message", "原素材移除失败"))
+                    return
+
+            result = self.controller.file_operations.apply_asset(asset)
+            if result.get("ok"):
+                messagebox.showinfo("完成", result.get("message"))
+            else:
+                messagebox.showerror("错误", result.get("message"))
+        except Exception as e:
+            print(e)
+            messagebox.showerror("错误", f"应用失败：{e}")
+        finally:
             self.refresh_status(update_layout=False)
             self.main_ui.refresh_main_list()
 
@@ -2238,7 +2236,7 @@ class FlatSwitchRow(ttk.Frame):
         # 2. 渲染文字控件
         # 可以稍微调整一下类别的颜色（比如置灰）或固定宽度，让列表看起来更像表格对齐
         self.lbl_cat = ttk.Label(self, text=cat_text, width=8, anchor="w", foreground="gray")
-        self.lbl_target = ttk.Label(self, text=target_text, width=15, anchor="w")
+        self.lbl_target = ttk.Label(self, text=target_text, width=20, anchor="w")
         # 事件文本不限宽，用来占据中间所有的长文本空间
         self.lbl_event = ttk.Label(self, text=event_text, anchor="w")
         

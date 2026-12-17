@@ -143,7 +143,7 @@
         {
             "type": "Entity",
             "name": "jcy_entity_pointer",
-            "id": 586091855,
+            "id": 7467890035,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
@@ -176,7 +176,7 @@
         {
             "type": "Entity",
             "name": "jcy_entity_pointer",
-            "id": 586091857,
+            "id": 7467890002,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",
@@ -203,6 +203,40 @@
                     "type": "VfxDefinitionComponent",
                     "name": "vfx_drop_effect",
                     "filename": "data/hd/vfx/particles/overlays/common/valkyriestart/valkriestart_overlay.particles",
+                    "hardKillOnDestroy": false
+                }
+            ]
+        },
+        {
+            "type": "Entity",
+            "name": "jcy_entity_pointer",
+            "id": 7467890006,
+            "components": [
+                {
+                    "type": "TransformDefinitionComponent",
+                    "name": "transform_drop_effect",
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "w": 1
+                    },
+                    "scale": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                    },
+                    "inheritOnlyPosition": false
+                },
+                {
+                    "type": "VfxDefinitionComponent",
+                    "name": "vfx_drop_effect",
+                    "filename": "data/hd/vfx/particles/missiles/lightningbolt_big/lightning_bolt_big_herald.particles",
                     "hardKillOnDestroy": false
                 }
             ]

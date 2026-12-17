@@ -1,5 +1,6 @@
 import json
 from tkinter import messagebox
+from jcy_view import MagicAffixUnifiedTable
 from jcy_constants import *
 from jcy_paths import *
 
@@ -44,11 +45,13 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.DATA_VERSION_BUILD.value,
-                            "type": TEXT,
-                            "text": "数据版本",
+                            "fid": Function.SERVER_GAME_VERSION.value,
+                            "type": RADIO,
+                            "text": "游戏服(数据版本)",
                             "colspan": 50,
                             "params": {
+                                "NETEASE": "国服(网易)",
+                                "BATTLENET": "国际服(暴雪)",
                             }
                         },
                         {
@@ -81,318 +84,116 @@ class FeatureConfig:
                             "type": SELECT,
                             "text": "Act4小站No.4",
                             "colspan": 33,
-                            "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
-                            }
+                            "params": WAYPOINT_DICT
                         },
                         {
                             "fid": Function.ACT4_WAYPOINT_5.value,
                             "type": SELECT,
                             "text": "Act4小站No.5",
                             "colspan": 33,
-                            "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
-                            }
+                            "params": WAYPOINT_DICT
                         },
                         {
                             "fid": Function.ACT4_WAYPOINT_6.value,
                             "type": SELECT,
                             "text": "Act4小站No.6",
                             "colspan": 33,
-                            "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
-                            }
+                            "params": WAYPOINT_DICT
                         },
                         {
                             "fid": Function.ACT4_WAYPOINT_7.value,
                             "type": SELECT,
                             "text": "Act4小站No.7",
                             "colspan": 33,
-                            "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
-                            }
+                            "params": WAYPOINT_DICT
                         },
                         {
                             "fid": Function.ACT4_WAYPOINT_8.value,
                             "type": SELECT,
                             "text": "Act4小站No.8",
                             "colspan": 33,
-                            "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
-                            }
+                            "params": WAYPOINT_DICT
                         },
                         {
                             "fid": Function.ACT4_WAYPOINT_9.value,
                             "type": SELECT,
                             "text": "Act4小站No.9",
                             "colspan": 33,
+                            "params": WAYPOINT_DICT
+                        },
+                        {
+                            "fid": Function.MINI_CUBE.value,
+                            "type": RADIO,
+                            "text": "迷你盒子位置",
+                            "colspan": 100,
                             "params": {
-                                "": "-",
-                                "Act 1 - Town": "Act1 俠盜營地",
-                                "Act 1 - Wilderness 2": "Act1 冰冷之原",
-                                "Act 1 - Wilderness 3": "Act1 亂石曠野",
-                                "Act 1 - Wilderness 4": "Act1 黑暗森林",
-                                "Act 1 - Wilderness 5": "Act1 黑色荒地",
-                                "Act 1 - Courtyard 1": "Act1 外側迴廊",
-                                "Act 1 - Jail 1": "Act1 監牢第一層",
-                                "Act 1 - Courtyard 2": "Act1 內側迴廊",
-                                "Act 1 - Catacombs 2": "Act1 地下墓穴第二層",
-                                "Act 2 - Town": "Act2 魯高因",
-                                "Act 2 - Sewer 1 B": "Act2 下水道第二層",
-                                "Act 2 - Desert 2": "Act2 乾土高地",
-                                "Act 2 - Tomb 2 B": "Act2 死亡之殿第二層",
-                                "Act 2 - Desert 3": "Act2 遙遠的緑洲",
-                                "Act 2 - Desert 4": "Act2 失落古城",
-                                "Act 2 - Basement 1": "Act2 皇宮地窖第一層",
-                                "Act 2 - Arcane": "Act2 秘法聖殿",
-                                "Act 2 - Valley of the Kings": "Act2 賢者之谷",
-                                "Act 3 - Town": "Act3 庫拉斯特港口",
-                                "Act 3 - Jungle 1": "Act3 蜘蛛森林",
-                                "Act 3 - Jungle 2": "Act3 大沼澤",
-                                "Act 3 - Jungle 3": "Act3 剝皮叢林",
-                                "Act 3 - Kurast 1": "Act3 庫拉斯特下層",
-                                "Act 3 - Kurast 2": "Act3 庫拉斯特市集",
-                                "Act 3 - Kurast 3": "Act3 庫拉斯特上層",
-                                "Act 3 - Travincal": "Act3 崔凡克",
-                                "Act 3 - Mephisto 2": "Act3 憎恨囚牢第二層",
-                                "Act 4 - Town": "Act4 混沌界要塞",
-                                "Act 4 - Mesa 3": "Act4 罪罰之城",
-                                "Act 4 - Lava 1": "Act4 火焰之河",
-                                "Act 5 - Town": "Act5 哈洛加斯",
-                                "Act 5 - Barricade 1": "Act5 冰凍高地",
-                                "Act 5 - Barricade 2": "Act5 亞瑞特高原",
-                                "Act 5 - Ice Cave 1": "Act5 水晶通道",
-                                "Act 5 - Ice Cave 2": "Act5 冰河小徑",
-                                "Act 5 - Temple 2": "Act5 痛苦之廳",
-                                "Act 5 - Barricade Snow": "Act5 冰凍苔原",
-                                "Act 5 - Ice Cave 3": "Act5 先祖之路",
-                                "Act 5 - Baal Temple 2": "Act5 世界之石要塞第二層"
+                                "1": "包裹左侧",
+                                "5": "包裹中(需要开启:布局.物品栏.扩展)",
+                                "2": "包裹右侧",
+                                "3": "左下角",
+                                "4": "右下角",
                             }
+                        },
+                        {
+                            "fid": Function.MINI_BUTTONS.value,
+                            "type": CHECK,
+                            "text": "迷你按钮栏",
+                            "colspan": 100,
+                            "params": {
+                                "1": "储物箱",
+                                "2": "迷你盒子",
+                                "3": "迷你血条",
+                                "4": "好友列表",
+                                "5": "游戏设置",
+                                "6": "知识卷轴",
+                                "7": "编年史",
+                            }
+                        },
+                        {
+                            "fid": Function.SHOW_ITEMS_SWITCH.value,
+                            "type": RADIO,
+                            "text": "显示物品开关",
+                            "colspan": 30,
+                            "params": {
+                                "0": "关闭",
+                                "1": "开启",
+                            }
+                        },
+                        {
+                            "fid": Function.SHOW_ITEMS_SETTING.value,
+                            "type": ARRAY,
+                            "text": "显示物品设置",
+                            "colspan": 70,
+                            "length": 5,
+                            "labels": ["锚点x", "锚点y", "坐标x", "坐标y", "图片大小"],
+                            "values": [1, 1, -40, -40, 1.0],
+                            "cols": 5
+                        },
+                        {
+                            "fid": Function.WEAPON_SWAP_SWITCH.value,
+                            "type": RADIO,
+                            "text": "正副手提示开关",
+                            "colspan": 30,
+                            "params": {
+                                "0": "关闭",
+                                "1": "开启",
+                            }
+                        },
+                        {
+                            "fid": Function.WEAPON_SWAP_SETTING.value,
+                            "type": ARRAY,
+                            "text": "正副手提示设置",
+                            "colspan": 70,
+                            "length": 5,
+                            "labels": ["锚点x", "锚点y", "坐标x", "坐标y", "图片大小"],
+                            "values": [1, 1, -81, -40, 1.0],
+                            "cols": 5
                         },
                     ]
                 },
                 {
                     "text": "游戏&环境",
                     "children": [
-                        {
-                            "fid": Function.GAME_SETTING.value,
-                            "type": CHECK,
-                            "text": "游戏设置1",
-                            "colspan": 100,
-                            "params": {
-                                "1": "快速创建游戏",
-                                "3": "更大的好友菜单",
-                                "4": "画面变亮",
-                                "6": "左键快速购买",
-                                "7": "开启祭坛特效",
-                            }
-                        },
-                        {
-                            "fid": Function.GAME_SETTING2.value,
-                            "type": CHECK,
-                            "text": "游戏设置2",
-                            "colspan": 100,
-                            "params": {
-                                "2": "隐藏边框&铰链",
-                                "5": "箱子增加蓝色火苗",
-                                "8": "添加 重开地狱游戏按钮"
-                            }
-                        },
                         {
                             "fid": Function.CONTROLS_SETTING.value,
                             "type": CHECK,
@@ -402,7 +203,6 @@ class FeatureConfig:
                                 "1": "迷你按钮栏",
                                 "2": "默开迷你血条",
                                 "3": "默开迷你盒子",
-                                "6": "Alt提示",
                                 "5": "储物箱特效"
                             }
                         },
@@ -410,7 +210,7 @@ class FeatureConfig:
                             "fid": Function.ESC_SETTING.value,
                             "type": RADIO,
                             "text": "ESC设置",
-                            "colspan": 40,
+                            "colspan": 50,
                             "params": {
                                 "0": "默认",
                                 "1": "单击退出",
@@ -419,15 +219,14 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.MINI_CUBE.value,
+                            "fid": Function.HEALTH_MANA_FORMAT.value,
                             "type": RADIO,
-                            "text": "迷你盒子位置",
-                            "colspan": 60,
+                            "text": "生命法力格式",
+                            "colspan": 50,
                             "params": {
-                                "1": "包裹左侧",
-                                "2": "包裹右侧",
-                                "3": "左下角",
-                                "4": "右下角",
+                                "0": r"抬头: 分子/分母",
+                                "1": r"分子/分母",
+                                "2": r"分子",
                             }
                         },
                         {
@@ -444,17 +243,6 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.HEALTH_MANA_FORMAT.value,
-                            "type": RADIO,
-                            "text": "生命法力格式",
-                            "colspan": 40,
-                            "params": {
-                                "0": r"抬头: 分子/分母",
-                                "1": r"分子/分母",
-                                "2": r"分子",
-                            }
-                        },
-                        {
                             "type": SEPARATOR
                         },
                         {
@@ -466,6 +254,7 @@ class FeatureConfig:
                                 "1": "动画",
                                 "2": "崔凡克议会墙壁",
                                 "3": "火焰之河岩浆",
+                                "7": "混沌界要塞房顶",
                                 "4": "混沌避难所大门",
                                 "6": "毁灭王座石柱"
                             }
@@ -542,16 +331,6 @@ class FeatureConfig:
                                 "2": "白环指引"
                             }
                         },
-                        {
-                            "fid": Function.SHRINE_POINTER.value,
-                            "type": RADIO,
-                            "text": "环境-祭坛指引",
-                            "colspan": 50,
-                            "params": {
-                                "0": "默认",
-                                "2": "黑环指引"
-                            }
-                        },
                     ]
                 },
                 {
@@ -599,7 +378,8 @@ class FeatureConfig:
                             "params": {
                                 "1": "取消 雷云风暴吓人特效",
                                 "2": "降低 闪电新星亮度",
-                                "5": "开启 灰白色九头蛇",
+                                "7": "开启 多头蛇佣兵头像",
+                                "5": "开启 灰白色多头蛇",
                                 "6": "开启 火弹术->黑色圣光弹",
                             }
                         },
@@ -607,11 +387,41 @@ class FeatureConfig:
                             "fid": Function.ASN_SETTING.value,
                             "type": CHECK,
                             "text": "刺客",
-                            "colspan": 100,
+                            "colspan": 75,
                             "params": {
                                 "1": "马赛克护眼",
                                 "2": "取消 影散隐身效果",
                                 "3": "开启 陷阱佣兵头像",
+                            }
+                        },
+                        {
+                            "fid": Function.DRU_SETTING.value,
+                            "type": CHECK,
+                            "text": "德鲁伊",
+                            "colspan": 25,
+                            "params": {
+                                "2": "蓝色飓风术"
+                            }
+                        },
+                        {
+                            "fid": Function.WAR_SETTING.value,
+                            "type": CHECK,
+                            "text": "术士",
+                            "columns": 4,
+                            "colspan": 75,
+                            "params": {
+                                "1": "紫色 火焰技能",
+                                "2": "红色 沸血术",
+                                "3": "绿色 咒印:昏沉",
+                            }
+                        },
+                        {
+                            "fid": Function.CAIN_SETTING.value,
+                            "type": CHECK,
+                            "text": "凯恩",
+                            "colspan": 25,
+                            "params": {
+                                "1": "开启 套装光效"
                             }
                         },
                         {
@@ -625,32 +435,15 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.WAR_SETTING.value,
-                            "type": CHECK,
-                            "text": "术士",
-                            "columns": 4,
+                            "fid": Function.RES_PANEL.value,
+                            "type": RADIO,
+                            "text": "抗性面板",
                             "colspan": 50,
                             "params": {
-                                "1": "紫色 火焰技能",
-                                "2": "红色 沸血术"
-                            }
-                        },
-                        {
-                            "fid": Function.DRU_SETTING.value,
-                            "type": CHECK,
-                            "text": "德鲁伊",
-                            "colspan": 25,
-                            "params": {
-                                "2": "蓝色飓风术"
-                            }
-                        },
-                        {
-                            "fid": Function.CAIN_SETTING.value,
-                            "type": CHECK,
-                            "text": "凯恩",
-                            "colspan": 25,
-                            "params": {
-                                "1": "开启 套装光效"
+                                "0": "默认",
+                                "1": "右侧",
+                                "2": "左下角",
+                                "3": "右下角",
                             }
                         },
                         {
@@ -694,40 +487,17 @@ class FeatureConfig:
                     "text": "佣兵&怪物",
                     "children": [
                         {
-                            "fid": Function.MERCENARY_LOCATION.value,
-                            "type": RADIO,
-                            "text": "佣兵-图标位置",
+                            "fid": Function.MERCENARY_SETTING.value,
+                            "type": ARRAY,
+                            "text": "佣兵头像设置",
                             "colspan": 100,
-                            "params": {
-                                "0": "默认",
-                                "1": "左上角缩进",
-                                "2": "红球之上",
-                                "3": "红球之上上",
-                                "9": "自定义"
-                            }
-                        },
-                        {
-                            "fid": Function.MERCENARY_100.value,
-                            "type": LOCATION,
-                            "text": "佣兵-坐标 x HUD100%",
-                            "colspan": 25,
-                            "params": {
-                                "x": 1286,
-                                "y": 1640
-                            }
+                            "length": 5,
+                            "labels": ["坐标X", "坐标Y", "间隔", "透明度", "Tooltip延迟(ms)"],
+                            "values": [210, -206, 175, 1.0, 30000],
+                            "cols": 5
                         },
                         {
                             "type": "Separator"
-                        },
-                        {
-                            "fid": Function.MONSTER_SETTING.value,
-                            "type": CHECK,
-                            "text": "怪物-配置",
-                            "colspan": 100,
-                            "params": {
-                                "6": "开启 危险怪物标识",
-                                "7": "开启 怪物可见",
-                            }
                         },
                         {
                             "fid": Function.MONSTER_LIGHT.value,
@@ -829,18 +599,17 @@ class FeatureConfig:
                             "params": {
                                 "4": "附带英文",
                                 "5": "MAX变量",
-                                "6": "吐槽信息"
+                                "6": "吐槽信息",
                             }
                         },
                         {
-                            "fid": Function.SETS_EFFECTS.value,
+                            "fid": Function.AFFIX_EFFECTS.value,
                             "type": CHECK,
-                            "text": "装备-套装/绿装特效",
+                            "text": "装备-词缀特效",
                             "colspan": 50,
                             "params": {
-                                "4": "附带英文",
-                                "5": "MAX变量",
-                                "6": "吐槽信息"
+                                "1": "英文缩写",
+                                "2": "词缀着色"
                             }
                         },
                         {
@@ -851,28 +620,37 @@ class FeatureConfig:
                             "params": {
                                 "7": "附带英文",
                                 "8": "MAX变量",
-                                "9": "吐槽信息"
+                                "9": "吐槽信息",
                             }
                         },
                         {
                             "fid": Function.EQIUPMENT_SETTING.value,
                             "type": CHECK,
-                            "text": "魔法/蓝色装备-设置",
-                            "colspan": 50,
+                            "text": "装备-魔法/蓝装",
+                            "colspan": 25,
                             "params": {
-                                "2": "开启 自定义魔法/蓝色装备染色"
+                                "2": "开启 自定染色"
                             }
                         },
                         {
-                            "fid": Function.UNIQUE_COLOR.value,
+                            "fid": Function.MAGIC_ITEM.value,
+                            "type": WINDOWS,
+                            "text": "装备-魔法/蓝装",
+                            "colspan": 25,
+                            "params": {
+                                "name": "配置染色",
+                                "view": MagicAffixUnifiedTable
+                            }
+                        },
+                        {
+                            "fid": Function.SETS_EFFECTS.value,
                             "type": CHECK,
-                            "text": "暗金/独特装备-染色",
+                            "text": "装备-套装/绿装特效",
                             "colspan": 50,
                             "params": {
-                                "1": "諧角之冠",
-                                "2": "奧瑪斯之袍",
-                                "3": "蜘蛛之網",
-                                "4": "基德的財運"
+                                "4": "附带英文",
+                                "5": "MAX变量",
+                                "6": "吐槽信息",
                             }
                         },
                         {
@@ -886,13 +664,15 @@ class FeatureConfig:
                             }
                         },
                         {
-                            "fid": Function.AFFIX_EFFECTS.value,
+                            "fid": Function.UNIQUE_COLOR.value,
                             "type": CHECK,
-                            "text": "装备-词缀特效",
-                            "colspan": 40,
+                            "text": "暗金/独特装备-染紫",
+                            "colspan": 100,
                             "params": {
-                                "1": "英文缩写",
-                                "2": "词缀着色"
+                                "1": "諧角之冠",
+                                "2": "奧瑪斯之袍",
+                                "3": "蜘蛛之網",
+                                "4": "基德的財運"
                             }
                         },
                         {
@@ -902,10 +682,8 @@ class FeatureConfig:
                             "fid": Function.ITEM_RUNE_SETTING1.value,
                             "type": CHECK,
                             "text": "符文-设置",
-                            "colspan": 100,
+                            "colspan": 70,
                             "params": {
-                                "1": "金色名字",
-                                "2": "抬头",
                                 "3": "编号",
                                 "4": "附带英文",
                                 "5": "Logo",
@@ -913,6 +691,13 @@ class FeatureConfig:
                                 "7": "大号加高",
                                 "8": "情绪价值",
                             }
+                        },
+                        {
+                            "fid": Function.RUNE_COLOR.value,
+                            "type": SELECT,
+                            "text": "符文-颜色",
+                            "colspan": 30,
+                            "params": WORD_COLOR
                         },
                         {
                             "fid": Function.ITEM_NAME_STAR.value,
@@ -965,6 +750,181 @@ class FeatureConfig:
                     "text": "开关设置",
                     "children": [
                         {
+                            "fid": Function.ENV_ANIMATION_BLOCK.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "动画",
+                            "event": "屏蔽(启动/开场/过场/结尾动画)"
+                        },                       
+                        {
+                            "fid": Function.ENV_ELEMENT_HIDE.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "元素",
+                            "event": "隐藏(提升加载速度, 碰撞体积仍然存在)"
+                        },
+                        {
+                            "fid": Function.ENV_TOWER_CELLAR_ADD_POINTER.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "A1高塔地牢",
+                            "event": "添加方向指引"
+                        },
+                        {
+                            "fid": Function.ENV_TOMB_ADD_POINTER.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "A2墓穴",
+                            "event": "添加方向指引"
+                        },
+                        {
+                            "fid": Function.ENV_HATE_DURANCE_ADD_POINTER.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "A3憎恨囚牢2F小站",
+                            "event": "添加方向指引"
+                        },
+                        {
+                            "fid": Function.ENV_WORLD_STONE_ADD_POINTER.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "A5世界之石要塞2F小站",
+                            "event": "添加方向指引"
+                        },
+                        {
+                            "fid": Function.ENV_WEATHER_EVENT_TERROR_ZONE.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "天气事件",
+                            "event": "移除恐怖区域切换效果"
+                        },
+                        {
+                            "fid": Function.ENV_VIS_BRIGHTEN.value,
+                            "type": SWITCH,
+                            "category": "环境",
+                            "target": "场景",
+                            "event": "提升亮度"
+                        },
+                        {
+                            "fid": Function.EXCEL_LEVELS_MONSTER_DRAW.value,
+                            "type": SWITCH,
+                            "category": "Excel",
+                            "target": "关卡区域",
+                            "event": "怪物隔墙可见(不论视野)"
+                        },
+                        {
+                            "fid": Function.EXCEL_MONSTATS_AUTOMAP.value,
+                            "type": SWITCH,
+                            "category": "Excel",
+                            "target": "怪物属性",
+                            "event": "Automap动态可见(怪物血条,词缀隐藏)"
+                        },
+                        {
+                            "fid": Function.EXCEL_STATES_REMOVE_BODY.value,
+                            "type": SWITCH,
+                            "category": "Excel",
+                            "target": "状态",
+                            "event": "寻找药水/物品后尸体消失"
+                        },
+                        {
+                            "fid": Function.ITEMS_MODEL_HIDE_HELMET.value,
+                            "type": SWITCH,
+                            "category": "物品",
+                            "target": "模型",
+                            "event": "隐藏头盔&头环(地面掉落模型也会隐藏, 请注意开启Alt)"
+                        },                        
+                        {
+                            "fid": Function.LAYOUTS_CHARACTER_SELECT_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "角色选择",
+                            "event": "选择框紧凑化(显示更多角色)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_CHARACTER_STATS_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "角色属性",
+                            "event": "扩展(增加各职业施法档位提示)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_CONTEXTMENU_ZOOMIN.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "好友功能菜单",
+                            "event": "放大"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_HIRELING_INVENTORY_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "佣兵面板",
+                            "event": "扩展(增加佣兵信息提示)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_HOSTILITY_SCALE_UP.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "敌意",
+                            "event": "强化展示效果"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_INVENTORY_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "物品栏",
+                            "event": "扩展(收缩装备槽位&添加迷你盒子/公式提示)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_INVENTORY_ADD_CUBE.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "物品栏",
+                            "event": "联动迷你盒子"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_MAINMENU_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "主页面",
+                            "event": "扩展(融合大厅, 移除聊天)"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_MAINMENU_QUICKGAME.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "主菜单",
+                            "event": "添加快速难度按钮&点击角色创建最高难度游戏"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_PANEL_BORDER_HIDE.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "面板",
+                            "event": "隐藏边框&铰链"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_PARTY_INFO_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "队伍",
+                            "event": "展示等级/职业/位置"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_PAUSE_ADD_HELL.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "暂停面板",
+                            "event": "增加'重开地狱游戏'按钮"
+                        },
+                        {
+                            "fid": Function.LAYOUTS_VENDOR_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "布局",
+                            "target": "商店",
+                            "event": "左键单击购买"
+                        },
+                        {
                             "fid": Function.LOCAL_DATE_FORMAT_TIMESTAMP.value,
                             "type": SWITCH,
                             "category": "本地化",
@@ -979,25 +939,18 @@ class FeatureConfig:
                             "event": "增加进度标注"
                         },
                         {
-                            "fid": Function.LAYOUTS_INVENTORY_ADD_CUBE.value,
+                            "fid": Function.LOCAL_HERALD_ADD_LEVEL.value,
                             "type": SWITCH,
-                            "category": "布局",
-                            "target": "物品栏",
-                            "event": "联动打开迷你盒子"
-                        },
-                        {
-                            "fid": Function.LAYOUTS_BANK_CONFIRM_GOLD.value,
-                            "type": SWITCH,
-                            "category": "布局",
-                            "target": "储物箱",
-                            "event": "快速存/取款"
-                        },
-                        {
-                            "fid": Function.MONSTER_HERALD_ADD_LEVEL.value,
-                            "type": SWITCH,
-                            "category": "怪物",
+                            "category": "本地化",
                             "target": "使者",
                             "event": "增加等级标注"
+                        },
+                        {
+                            "fid": Function.OBJECTS_CHEST_ADD_FLAME.value,
+                            "type": SWITCH,
+                            "category": "对象",
+                            "target": "箱子",
+                            "event": "增加蓝色火苗"
                         },
                         {
                             "fid": Function.OBJECTS_ICE_CAVE_EVIL_URN_ADD_LIGHT.value,
@@ -1006,7 +959,41 @@ class FeatureConfig:
                             "target": "Act5邪龛",
                             "event": "增加光照效果"
                         },
-                        
+                        {
+                            "fid": Function.SHRINE_EXPERIENCE_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "祭坛",
+                            "target": "经验祭坛",
+                            "event": "扩展(增加黑色光圈, 巴尔环)"
+                        },
+                        {
+                            "fid": Function.SHRINE_GEM_EXTRA.value,
+                            "type": SWITCH,
+                            "category": "祭坛",
+                            "target": "宝石祭坛",
+                            "event": "扩展(增加黑色光圈, 语音提示, 巴尔环, 宝石标记)"
+                        },
+                        {
+                            "fid": Function.SPRITE_CUBE_TRANSPARENT.value,
+                            "type": SWITCH,
+                            "category": "精灵图",
+                            "target": "迷你盒子",
+                            "event": "透明化"
+                        },
+                        {
+                            "fid": Function.TEXTURES_CORNER_SHADOW.value,
+                            "type": SWITCH,
+                            "category": "纹理",
+                            "target": "屏幕四角",
+                            "event": "祛除黑雾"
+                        },
+                        {
+                            "fid": Function.VFX_MONSTER_DANGER.value,
+                            "type": SWITCH,
+                            "category": "特效",
+                            "target": "危险怪物",
+                            "event": "添加叹号警示(冥河娃娃, 夜神, 电鬼)"
+                        },
                     ]
                 }
             ],

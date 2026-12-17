@@ -119,7 +119,8 @@
                 {
                     "type": "SkeletonDefinitionComponent",
                     "name": "component_skeleton",
-                    "filename": "data/hd/character/enemy/radament/skeleton/radament.skeleton"
+                    "filename": "data/hd/character/enemy/radament/skeleton/radament.skeleton",
+                    "enableWeaponAttachInertialization": false
                 },
                 {
                     "type": "VariantDefinitionComponent",
@@ -304,7 +305,7 @@
         {
             "type": "Entity",
             "name": "jcy_entity_pointer",
-            "id": 586091852,
+            "id": 7467890032,
             "components": [
                 {
                     "type": "TransformDefinitionComponent",

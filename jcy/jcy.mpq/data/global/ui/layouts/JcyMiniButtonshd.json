@@ -15,15 +15,15 @@
     "children": [
         {
             "type": "ButtonWidget",
-            "name": "JcyToggleMiniStash",
+            "name": "stash",
             "fields": {
                 "rect": {
-                    "x": 0,
+                    "x": 0.0,
                     "y": 0,
-                    "scale": 0.65
+                    "scale": 0.8
                 },
-                "filename": "panel\\mini\\stash",
-                "tooltipString": "開關儲物箱",
+                "filename": "jcy\\mini\\stash",
+                "tooltipString": "@JcyToggleStash",
                 "onClickMessage": "PanelManager:TogglePanel:BankExpansionLayout",
                 "focusIndicatorVisible": true,
                 "hoveredFrame": 2
@@ -31,47 +31,31 @@
         },
         {
             "type": "ButtonWidget",
-            "name": "JcyToggleMiniCube",
+            "name": "cube",
             "fields": {
                 "rect": {
                     "x": 65.0,
                     "y": 0,
-                    "scale": 0.65
+                    "scale": 0.8
                 },
-                "filename": "panel\\mini\\cube",
-                "tooltipString": "開關迷你盒子",
+                "filename": "jcy\\mini\\cube",
+                "tooltipString": "@JcyToggleMiniCube",
                 "onClickMessage": "PanelManager:TogglePanel:JcyMiniCube",
+                "focusIndicatorVisible": true,
                 "hoveredFrame": 2
             }
         },
         {
             "type": "ButtonWidget",
-            "name": "JcyToggleMiniBar",
+            "name": "friends",
             "fields": {
                 "rect": {
                     "x": 130.0,
                     "y": 0,
-                    "scale": 0.65
-                },
-                "filename": "panel\\mini\\hpmp",
-                "tooltipString": "開關迷你血條",
-                "onClickMessage": "PanelManager:TogglePanel:JcyMiniHud",
-                "focusIndicatorVisible": true,
-                "hoveredFrame": 2,
-                "pressedFrame": 0
-            }
-        },
-        {
-            "type": "ButtonWidget",
-            "name": "JcyToggleFriendsList",
-            "fields": {
-                "rect": {
-                    "x": 195.0,
-                    "y": 0,
                     "scale": 0.8
                 },
                 "filename": "panel\\hud_02\\messages",
-                "tooltipString": "開關好友列表",
+                "tooltipString": "@JcyToggleFriendsList",
                 "onClickMessage": "PanelManager:TogglePanel:FriendsListPanel",
                 "focusIndicatorVisible": true,
                 "hoveredFrame": 2
@@ -79,15 +63,15 @@
         },
         {
             "type": "ButtonWidget",
-            "name": "JcyGameSetting",
+            "name": "settings",
             "fields": {
                 "rect": {
-                    "x": 260.0,
+                    "x": 195.0,
                     "y": 0,
                     "scale": 0.8
                 },
                 "filename": "panel\\hud_02\\pausemenu",
-                "tooltipString": "遊戲設置",
+                "tooltipString": "@JcyGameSetting",
                 "onClickMessage": "PanelManager:TogglePanel:SettingsPanel",
                 "focusIndicatorVisible": true,
                 "hoveredFrame": 2
@@ -95,16 +79,32 @@
         },
         {
             "type": "ButtonWidget",
-            "name": "JcyKnowledge",
+            "name": "knowledge",
+            "fields": {
+                "rect": {
+                    "x": 260.0,
+                    "y": 0,
+                    "scale": 0.8
+                },
+                "filename": "panel\\HUD_02\\QuestLog",
+                "tooltipString": "@JcyKnowledge",
+                "onClickMessage": "PanelManager:TogglePanel:messagePanel",
+                "focusIndicatorVisible": true,
+                "hoveredFrame": 2
+            }
+        },
+        {
+            "type": "ButtonWidget",
+            "name": "chronicle",
             "fields": {
                 "rect": {
                     "x": 325.0,
                     "y": 0,
                     "scale": 0.8
                 },
-                "filename": "PANEL\\HUD_02\\QuestLog",
-                "tooltipString": "知識卷軸",
-                "onClickMessage": "PanelManager:TogglePanel:messagePanel",
+                "filename": "jcy\\mini\\chronicle",
+                "tooltipString": "@Chronicle",
+                "onClickMessage": "PanelManager:OpenPanel:ChroniclePanel",
                 "focusIndicatorVisible": true,
                 "hoveredFrame": 2
             }

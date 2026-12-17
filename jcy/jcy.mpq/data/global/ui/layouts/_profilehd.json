@@ -278,6 +278,7 @@
     ],
     "HugeFontSize": 66,
     "XExtraLargeFontSize": 56,
+    "FontSize48": 48,
     "ExtraLargeFontSize": 42,
     "XLargeFontSize": 40,
     "LargeFontSize": 38,
@@ -1466,20 +1467,25 @@
         "y": -5,
         "scale": 0.8
     },
+    "RuneWordLogoWidgetRect": {
+        "x": -5,
+        "y": 8,
+        "scale": 1.0
+    },
     "RuneWordNameWidgetRect": {
-        "x": 0,
+        "x": 35,
         "y": 0,
         "width": 240,
         "height": 70,
-        "scale": 0.9
+        "scale": 1.0
     },
     "RuneWordRunesWidgetRect": {
         "x": 250,
         "y": 0,
         "scale": 0.8
     },
-    "RuneWordTextBoxWidgetStyle": {
-        "pointSize": "$XMediumLargeFontSize",
+    "BankRuneWordTextBoxWidgetStyle": {
+        "pointSize": "$FontSize48",
         "alignment": {
             "h": "left",
             "v": "center"
@@ -1487,5 +1493,104 @@
         "options": {
             "pipeCharacterBehavior": "handle"
         }
+    },
+    "WikiRuneWordTextBoxWidgetStyle": {
+        "pointSize": "$MediumLargeFontSize",
+        "alignment": {
+            "h": "left",
+            "v": "center"
+        },
+        "options": {
+            "pipeCharacterBehavior": "handle"
+        }
+    },
+    "RuneWordSolt1": {
+        "x": 280,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "RuneWordSolt2": {
+        "x": 380,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "RuneWordSolt3": {
+        "x": 480,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "RuneWordSolt4": {
+        "x": 580,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "RuneWordSolt5": {
+        "x": 680,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "RuneWordSolt6": {
+        "x": 780,
+        "y": -6,
+        "width": 98,
+        "height": 98
+    },
+    "BottomLeftAnchor": {
+        "x": 0,
+        "y": 1
+    },
+    "BottomRightAnchor": {
+        "x": 1,
+        "y": 1
+    },
+    "CubeRect1": {
+        "x": -1616,
+        "y": 256
+    },
+    "CubeRect2": {
+        "x": -344,
+        "y": 256
+    },
+    "CubeRect3": {
+        "x": 400,
+        "y": -420
+    },
+    "CubeRect4": {
+        "x": -740,
+        "y": -420
+    },
+    "CubeRect5": {
+        "x": -1322,
+        "y": -138
+    },
+    "CubeConvert1": {
+        "x": 220,
+        "y": 420,
+        "scale": 0.8
+    },
+    "CubeConvert2": {
+        "x": 20,
+        "y": 420,
+        "scale": 0.8
+    },
+    "CubeConvert3": {
+        "x": 320,
+        "y": 22,
+        "scale": 0.8
+    },
+    "CubeConvert4": {
+        "x": -80,
+        "y": 22,
+        "scale": 0.8
+    },
+    "CubeConvert5": {
+        "x": 320,
+        "y": 320,
+        "scale": 0.8
     }
 }
