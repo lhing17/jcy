@@ -2285,4 +2285,4 @@ class FlatSwitchRow(ttk.Frame):
         return self.var.get()
 
     def set(self, key):
-        self.var.set(str(key))
+        self.var.set(SWITCH_ON if str(key) == SWITCH_ON else SWITCH_OFF)

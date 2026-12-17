@@ -2679,7 +2679,7 @@ class FileOperations:
 
         # 修改重开地狱游戏 提示语, 当"添加 重开地狱游戏按钮"勾选时
         hell_btn = jcy_config.SETTINGS.get(Function.LAYOUTS_PAUSE_ADD_HELL.value)
-        if hell_btn:
+        if str(hell_btn) == SWITCH_ON:
             pause_data = None                    
             pause_path = os.path.join(MOD_PATH, r"data/global/ui/layouts/pauselayoutgardenhd.json")
             try:
@@ -3779,7 +3779,7 @@ class FileOperations:
             return 0, 1
 
 
-    def modify_esc_func(sefl, radio: str = "0"):
+    def modify_esc_func(self, radio: str = "0"):
         """ESC设定"""
 
         count = 0
@@ -3805,10 +3805,13 @@ class FileOperations:
             with open(hd_path, "r", encoding="utf-8") as f:
                 hd_json = json.load(f)
 
-            hd_json["children"][3]["children"][1]["children"][0]["fields"]["acceptsEscKeyEverywhere"] = param[0]
-            hd_json["children"][-1]["fields"]["message"] = param[1]
-            hd_json["children"][5]["children"][2]["children"][0]["fields"]["acceptsEscKeyEverywhere"] = ("3" == radio)
-            
+            widgets = {child.get("name"): child for child in hd_json["children"]}
+            rows = {row.get("name"): row for row in widgets["PauseTable"]["children"]}
+            extra = {row.get("name"): row for row in widgets["PauseTableExtra"]["children"]}
+            rows["Row Save and Exit Game"]["children"][0]["fields"]["acceptsEscKeyEverywhere"] = param[0]
+            widgets["gotomain"]["fields"]["message"] = param[1]
+            extra["quickremakehellgame"]["children"][0]["fields"]["acceptsEscKeyEverywhere"] = radio == "3"
+
             with open(hd_path, 'w', encoding="utf-8") as f:
                 json.dump(hd_json, f, ensure_ascii=False, indent=4)
 
@@ -7972,8 +7975,16 @@ class FileOperations:
     def switch_character_stats(self, value):
         """布局.角色属性.扩展"""
 
-        characterstatspanelhd = r"data/global/ui/layouts/characterstatspanelhd.json"
-        return self.common_select(characterstatspanelhd, value)
+        relative = "data/global/ui/layouts/characterstatspanelhd.json"
+        variant = "1" if str(value) == "1" else "0"
+        root = Path(MOD_PATH)
+        template = root / "config" / "select" / f"characterstatspanelhd.json.{variant}"
+        try:
+            nav_edge.update_files(root, {relative: template.read_bytes()})
+            return 1, 1
+        except OSError as error:
+            print(error)
+            return 0, 1
 
 
     def switch_contextmenu_zoomin(self, value):
@@ -8071,7 +8082,8 @@ class FileOperations:
         funcs.append(self.common_select(r"data/global/ui/layouts/lobbychatpanelhd.json", value))
 
         # 6.替换 主菜单面板
-        funcs.append(self.common_select(r"data/global/ui/layouts/mainmenupanelhd.json", value))
+        quickgame = jcy_config.SETTINGS.get(Function.LAYOUTS_MAINMENU_QUICKGAME.value)
+        funcs.append(self._apply_mainmenu_layout(value, quickgame))
 
         summary = [sum(column) for column in zip(*funcs)]
         return summary
@@ -8079,10 +8091,24 @@ class FileOperations:
 
     def switch_mainmenu_quickgame(self, value):
         """布局.主菜单.添加快速难度按钮&点击角色创建最高难度游戏"""
-        _files = [
-            r"data/global/ui/layouts/mainmenupanelhd.json",
-        ]
-        return self.common_rename(_files, str(value) == "1")
+        extra = jcy_config.SETTINGS.get(Function.LAYOUTS_MAINMENU_EXTRA.value)
+        return self._apply_mainmenu_layout(extra, value)
+
+    def _apply_mainmenu_layout(self, extra, quickgame):
+        relative = "data/global/ui/layouts/mainmenupanelhd.json"
+        # 扩展布局自带大厅和难度按钮，普通布局只在快速建房开启时覆盖。
+        selected = "1" if str(extra) == "1" else "0" if str(quickgame) == "1" else None
+        target = Path(MOD_PATH) / relative
+        try:
+            content = None
+            if selected is not None:
+                template = Path(MOD_PATH) / "config" / "select" / f"{target.name}.{selected}"
+                content = template.read_bytes()
+            nav_edge.update_files(Path(MOD_PATH), {relative: content, relative + ".tmp": None})
+            return 1, 1
+        except OSError as error:
+            print(error)
+            return 0, 1
 
 
     def switch_shrine_exprience(self, value):

@@ -142,24 +142,25 @@ HANDLE64_PATH = get_bin_file(HANDLE64_EXE)
 MOD_PATH = get_data_file(JCY_DOT_MPQ)
 
 
+CONFIG_SYNC_VERSION = f"{APP_VERSION}-2"
+
+
 def ensure_appdata_files() -> bool:
-    """返回是否执行了初始化"""
-    initialized = False
-    if not VERSION_PATH.exists():
-        VERSION_PATH.write_text(APP_VERSION, encoding='utf-8')
-        print(f"[DEBUG] 创建版本文件 {APP_VERSION}")
-        initialized = True
-    else:
-        saved_version = VERSION_PATH.read_text().strip()
-        if saved_version != APP_VERSION:
-            VERSION_PATH.write_text(APP_VERSION, encoding='utf-8')
-            print(f"[DEBUG] 更新版本文件 {saved_version} -> {APP_VERSION}")
-            initialized = True
-    return initialized
+    """判断已保存的配置是否需要重新同步到 MOD。"""
+    return (
+        not VERSION_PATH.exists()
+        or VERSION_PATH.read_text(encoding="utf-8").strip() != CONFIG_SYNC_VERSION
+    )
+
+
+def mark_config_synced():
+    VERSION_PATH.write_text(CONFIG_SYNC_VERSION, encoding="utf-8")
 
 
 def load_default_config() -> dict:
-    """加载默认配置文件(作者版)"""
+    """发行包有作者配置时加载该配置。"""
+    if not DEFAULT_SETTINGS_PATH.is_file():
+        return {}
     with open(DEFAULT_SETTINGS_PATH, 'r', encoding='utf-8') as f:
         return json.load(f)
     
@@ -248,6 +249,7 @@ __all__ = [
     'ASSETS_PATH',
     
     'ensure_appdata_files',
+    'mark_config_synced',
     'load_default_config',
     'load_user_config',
     'merge_configs',

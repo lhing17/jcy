@@ -1010,6 +1010,15 @@ class FeatureConfig:
             Function.ITEM_NOTIFICATION.value: [],
             Function.MAGIC_ITEM.value: {},
         }
+        self.switch_feature_ids = {
+            child["fid"]
+            for tab in self.all_features_config["tabs"]
+            for child in tab.get("children", [])
+            if child.get("type") == SWITCH
+        }
+        self.default_feature_states.update(
+            {fid: SWITCH_OFF for fid in sorted(self.switch_feature_ids)}
+        )
         
 
 class FeatureStateManager:
@@ -1020,13 +1029,19 @@ class FeatureStateManager:
         self.config = config
         self.loaded_states = {}
 
+    def _normalize_switches(self, settings):
+        normalized = settings.copy()
+        for fid in sorted(self.config.switch_feature_ids):
+            normalized[fid] = SWITCH_ON if str(settings.get(fid)) == SWITCH_ON else SWITCH_OFF
+        return normalized
+
     def load_settings(self):
         """
         读取配置文件
         """
         try:
             with open(USER_SETTINGS_PATH, 'r', encoding='utf-8') as f:
-                self.loaded_states = json.load(f)
+                self.loaded_states = self._normalize_switches(json.load(f))
 
             for fid in self.config.all_features_config["checktable"]:
                 if fid not in self.loaded_states:
@@ -1044,7 +1059,7 @@ class FeatureStateManager:
         """确保保存完整配置"""
         try:
             with open(USER_SETTINGS_PATH, 'w', encoding='utf-8') as f:
-                json.dump(config, f, indent=2, ensure_ascii=False)
+                json.dump(self._normalize_switches(config or {}), f, indent=2, ensure_ascii=False)
             print("[保存] 配置写入成功")
         except Exception as e:
             print(f"[错误] 保存失败: {str(e)}")

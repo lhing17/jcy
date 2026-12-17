@@ -3,7 +3,6 @@ import ctypes
 import os
 import random
 import requests
-import shutil
 import sys
 import threading
 import time
@@ -44,14 +43,13 @@ class FeatureController:
             messagebox.showerror("错误", "请确认控制器'jcy 控制器.exe'和MOD包'jcy.mpq' 在同一路径")
             sys.exit(1)
 
-        # 无配置文件,以默认文件为准
-        if not os.path.exists(USER_SETTINGS_PATH):
-            os.makedirs(os.path.dirname(USER_SETTINGS_PATH), exist_ok=True)
-            shutil.copyfile(DEFAULT_SETTINGS_PATH, USER_SETTINGS_PATH)
-
         # 加载配置文件
         self.feature_config = FeatureConfig()
         self.feature_state_manager = FeatureStateManager(self.feature_config)
+        if not USER_SETTINGS_PATH.is_file():
+            self.feature_state_manager.save_settings(
+                load_default_config() or self.feature_config.default_feature_states
+            )
         self.feature_state_manager.load_settings()
         jcy_config.SETTINGS = copy.deepcopy(self.feature_state_manager.loaded_states)
 
@@ -81,6 +79,12 @@ class FeatureController:
         if need_upgrade:
             self.upgrade_setting()
 
+        # 旧版可能在角色属性选项未设置时移除布局。恢复原布局及抗性面板的联动。
+        stats_layout = MOD_PATH / "data/global/ui/layouts/characterstatspanelhd.json"
+        if not stats_layout.is_file():
+            value = jcy_config.SETTINGS.get(Function.LAYOUTS_CHARACTER_STATS_EXTRA.value)
+            self.file_operations.switch_character_stats(value)
+
         # D2R游戏版本号检查/更新
         self.file_operations.modify_data_version_build()
 
@@ -106,7 +110,11 @@ class FeatureController:
 
             # 合并配置
             dialog.log("🔄 合并默认配置与用户配置...")
-            merged_config = merge_configs(default_config, user_config)
+            merged_config = merge_configs(default_config, user_config) if default_config else user_config
+            merged_config.update({
+                fid: user_config[fid]
+                for fid in self.feature_config.switch_feature_ids & user_config.keys()
+            })
 
             # 保存合并后的配置
             self.feature_state_manager.save_settings(merged_config)
@@ -147,6 +155,7 @@ class FeatureController:
             if asset_modifed:
                 self.file_operations.save_asset_config()
 
+            mark_config_synced()
             if dialog:
                 dialog.log("✅ 升级完成!")
 
@@ -160,6 +169,8 @@ class FeatureController:
     def _sync_config_mods(self, dialog=None):
         """同步配置到 Mod 文件，同时在 dialog 显示日志"""
         for fid, value in self.feature_state_manager.loaded_states.items():
+            if value is None or value == "None":
+                continue
             if handler := self._handlers.get(fid):
                 print(f"[同步] {fid}: {value}")   
                 handler(value)
