@@ -1593,14 +1593,6 @@ class FileOperations:
         rune_height = "7" in item_rune_setting1
         rune_emotion = "8" in item_rune_setting1
 
-        # 情绪价值文字（控制长度，避免渲染溢出）
-        # 注意：D2R 渲染方向与字符串顺序相反，
-        # EMOTION_BOTTOM 写在字符串前部，实际渲染在底部；
-        # EMOTION_TOP 写在字符串后部，实际渲染在顶部。
-        # 情绪文字嵌入 Unicode 框线中间，与原有框线风格保持一致。
-        EMOTION_BOTTOM = "ÿc8┗━━━━SSR ━━━━┛"
-        EMOTION_TOP = "ÿc8┏━━━金色传说━━━┓"
-
         runeword_enus = "7" in item_rune_setting2
         runeword_max = "8" in item_rune_setting2
         runeword_mark = "9" in item_rune_setting2
@@ -1636,25 +1628,34 @@ class FileOperations:
                 if re.match(_rune, Key):
                     for lang in Language:
                         lng = lang.value
-                        item[lng] = item[lng].replace("{{color}}", rune_color)
-
-                        item[lng] = item[lng].replace("{{num}}", Key.replace("r", "#") if rune_num else "")
-                        item[lng] = item[lng].replace("{{rune}}", data.get(lng).get("rune") if rune_enus else "")
-                        item[lng] = item[lng].replace("{{logo}}", data.get(lng).get("logo") if rune_logo else "")
-                        item[lng] = item[lng].replace("{{formula}}", data.get(lng).get("formula") if rune_upgrade else "")
-                        
-                        if rune_emotion:
-                            # 情绪价值模式：用情绪文字替代原有框线，避免额外换行
-                            item[lng] = item[lng].replace("{{head1}}", EMOTION_BOTTOM + "\n\n")
-                            item[lng] = item[lng].replace("{{head2}}", EMOTION_BOTTOM + "\n")
-                            item[lng] = item[lng].replace("{{tail1}}", "\n\n" + EMOTION_TOP)
-                            item[lng] = item[lng].replace("{{tail2}}", "\n" + EMOTION_TOP)
+                        template = item[lng]
+                        formula = data[lng]["formula"] if rune_upgrade else ""
+                        logo = data[lng]["logo"] if rune_logo else ""
+                        number = Key.replace("r", "#") if rune_num else ""
+                        color = rune_color
+                        if rune_emotion and ("{{head1}}" in template or "{{head2}}" in template):
+                            # D2R 从下往上显示。两侧各限 4 次换行，横幅每边限 13 个等号。
+                            tier = "1" if "{{head1}}" in template else "2"
+                            title = "顶级符文" if tier == "1" else "高级符文"
+                            gap = "\n" * 4
+                            bottom = "*=这把值了=*" + gap[formula.count("\n"):]
+                            top = gap + "=============【SSR 真出了！】============="
+                            color = ""
+                            item[lng] = template.replace("{{head" + tier + "}}", bottom)
+                            item[lng] = item[lng].replace("{{tail" + tier + "}}", top)
+                            logo = f"{rune_color or 'ÿc8'}{logo}{title}:"
+                            number = f" ÿc2{number} ★★★ÿc8" if number else " ÿc2★★★ÿc8"
                         else:
                             item[lng] = item[lng].replace("{{head1}}", "┗━━━━━━━━━┛\n\n" if rune_height else "")
                             item[lng] = item[lng].replace("{{head2}}", "┗━━━━━━━━━┛\n" if rune_height else "")
                             item[lng] = item[lng].replace("{{tail1}}", "\n\n┏━━━━━━━━━┓" if rune_height else "")
                             item[lng] = item[lng].replace("{{tail2}}", "\n┏━━━━━━━━━┓" if rune_height else "")
 
+                        item[lng] = item[lng].replace("{{color}}", color)
+                        item[lng] = item[lng].replace("{{formula}}", formula)
+                        item[lng] = item[lng].replace("{{logo}}", logo)
+                        item[lng] = item[lng].replace("{{rune}}", data[lng]["rune"] if rune_enus else "")
+                        item[lng] = item[lng].replace("{{num}}", number)
                         item[lng] = item[lng].replace("{{emotion_bottom}}", "")
                         item[lng] = item[lng].replace("{{emotion_top}}", "")
 
